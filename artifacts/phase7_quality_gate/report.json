@@ -1,0 +1,57 @@
+{
+  "phase": "7.4",
+  "status": "passed",
+  "passed_count": 4,
+  "total_checks": 4,
+  "failed_checks": [],
+  "checks": [
+    {
+      "name": "phase7_deployment_assets",
+      "command": [
+        "D:\\powerbi-dax-assistant\\.venv\\Scripts\\python.exe",
+        "scripts/verify_phase7_deployment_assets.py"
+      ],
+      "passed": true,
+      "returncode": 0,
+      "stdout_tail": "{\n  \"phase\": \"7.1\",\n  \"status\": \"passed\",\n  \"passed_count\": 10,\n  \"total_checks\": 10,\n  \"failed_checks\": [],\n  \"checks\": [\n    {\n      \"name\": \"exists:.dockerignore\",\n      \"passed\": true,\n      \"details\": \"D:\\\\powerbi-dax-assistant\\\\.dockerignore\"\n    },\n    {\n      \"name\": \"exists:deployment/Dockerfile.backend\",\n      \"passed\": true,\n      \"details\": \"D:\\\\powerbi-dax-assistant\\\\deployment\\\\Dockerfile.backend\"\n    },\n    {\n      \"name\": \"exists:deployment/Dockerfile.ui\",\n      \"passed\": true,\n      \"details\": \"D:\\\\powerbi-dax-assistant\\\\deployment\\\\Dockerfile.ui\"\n    },\n    {\n      \"name\": \"exists:deployment/docker-compose.yml\",\n      \"passed\": true,\n      \"details\": \"D:\\\\powerbi-dax-assistant\\\\deployment\\\\docker-compose.yml\"\n    },\n    {\n      \"name\": \"exists:deployment/azure_app_service_notes.md\",\n      \"passed\": true,\n      \"details\": \"D:\\\\powerbi-dax-assistant\\\\deployment\\\\azure_app_service_notes.md\"\n    },\n    {\n      \"name\": \"contains:deployment/Dockerfile.backend\",\n      \"passed\": true,\n      \"details\": {\n        \"missing\": []\n      }\n    },\n    {\n      \"name\": \"contains:deployment/Dockerfile.ui\",\n      \"passed\": true,\n      \"details\": {\n        \"missing\": []\n      }\n    },\n    {\n      \"name\": \"contains:deployment/docker-compose.yml\",\n      \"passed\": true,\n      \"details\": {\n        \"missing\": []\n      }\n    },\n    {\n      \"name\": \"contains:.dockerignore\",\n      \"passed\": true,\n      \"details\": {\n        \"missing\": []\n      }\n    },\n    {\n      \"name\": \"no_hardcoded_secrets\",\n      \"passed\": true,\n      \"details\": []\n    }\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "phase7_azure_config",
+      "command": [
+        "D:\\powerbi-dax-assistant\\.venv\\Scripts\\python.exe",
+        "scripts/verify_phase7_azure_config.py"
+      ],
+      "passed": true,
+      "returncode": 0,
+      "stdout_tail": "{\n  \"phase\": \"7.3\",\n  \"status\": \"passed\",\n  \"passed_count\": 10,\n  \"total_checks\": 10,\n  \"failed_checks\": [],\n  \"checks\": [\n    {\n      \"name\": \"exists:deployment/azure_app_settings.backend.example.json\",\n      \"passed\": true,\n      \"details\": \"D:\\\\powerbi-dax-assistant\\\\deployment\\\\azure_app_settings.backend.example.json\"\n    },\n    {\n      \"name\": \"exists:deployment/azure_app_settings.ui.example.json\",\n      \"passed\": true,\n      \"details\": \"D:\\\\powerbi-dax-assistant\\\\deployment\\\\azure_app_settings.ui.example.json\"\n    },\n    {\n      \"name\": \"exists:deployment/key_vault_secret_contract.json\",\n      \"passed\": true,\n      \"details\": \"D:\\\\powerbi-dax-assistant\\\\deployment\\\\key_vault_secret_contract.json\"\n    },\n    {\n      \"name\": \"exists:docs/azure_setup.md\",\n      \"passed\": true,\n      \"details\": \"D:\\\\powerbi-dax-assistant\\\\docs\\\\azure_setup.md\"\n    },\n    {\n      \"name\": \"backend_app_settings_contract\",\n      \"passed\": true,\n      \"details\": {\n        \"missing\": []\n      }\n    },\n    {\n      \"name\": \"ui_app_settings_contract\",\n      \"passed\": true,\n      \"details\": {\n        \"missing\": []\n      }\n    },\n    {\n      \"name\": \"key_vault_secret_contract\",\n      \"passed\": true,\n      \"details\": {\n        \"missing\": [],\n        \"secret_count\": 5\n      }\n    },\n    {\n      \"name\": \"backend_uses_key_vault_references\",\n      \"passed\": true,\n      \"details\": {\n        \"invalid\": []\n      }\n    },\n    {\n      \"name\": \"no_raw_secret_values\",\n      \"passed\": true,\n      \"details\": []\n    },\n    {\n      \"name\": \"azure_docs_required_topics\",\n      \"passed\": true,\n      \"details\": {\n        \"missing\": []\n      }\n    }\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "phase7_docker_config_smoke",
+      "command": [
+        "D:\\powerbi-dax-assistant\\.venv\\Scripts\\python.exe",
+        "scripts/run_phase7_docker_smoke.py",
+        "--skip-live"
+      ],
+      "passed": true,
+      "returncode": 0,
+      "stdout_tail": "{\n  \"phase\": \"7.2\",\n  \"status\": \"passed\",\n  \"checks\": [\n    {\n      \"name\": \"docker_available\",\n      \"passed\": true,\n      \"details\": \"json-file local splunk syslog\\n CDI spec directories:\\n  /etc/cdi\\n  /var/run/cdi\\n Discovered Devices:\\n  cdi: docker.com/gpu=webgpu\\n Swarm: inactive\\n Runtimes: io.containerd.runc.v2 nvidia runc\\n Default Runtime: runc\\n Init Binary: docker-init\\n containerd version: 442cb34bda9a6a0fed82a2ca7cade05c5c749582\\n runc version: v1.3.3-0-gd842d771\\n init version: de40ad0\\n Security Options:\\n  seccomp\\n   Profile: builtin\\n  cgroupns\\n Kernel Version: 6.6.87.2-microsoft-standard-WSL2\\n Operating System: Docker Desktop\\n OSType: linux\\n Architecture: x86_64\\n CPUs: 8\\n Total Memory: 30.96GiB\\n Name: docker-desktop\\n ID: 9842d58b-2078-44f6-b838-c1d853f23aa5\\n Docker Root Dir: /var/lib/docker\\n Debug Mode: false\\n HTTP Proxy: http.docker.internal:3128\\n HTTPS Proxy: http.docker.internal:3128\\n No Proxy: hubproxy.docker.internal\\n Labels:\\n  com.docker.desktop.address=npipe://\\\\\\\\.\\\\pipe\\\\docker_cli\\n Experimental: false\\n Insecure Registries:\\n  hubproxy.docker.internal:5555\\n  ::1/128\\n  127.0.0.0/8\\n Live Restore Enabled: false\\n\\n\"\n    },\n    {\n      \"name\": \"compose_config\",\n      \"passed\": true,\n      \"details\": \"name: deployment\\nservices:\\n  backend:\\n    build:\\n      context: D:\\\\powerbi-dax-assistant\\n      dockerfile: deployment/Dockerfile.backend\\n    container_name: powerbi-dax-assistant-backend\\n    environment:\\n      POWERBI_AUTHORITY_URL: https://login.microsoftonline.com\\n      POWERBI_CLIENT_ID: \\\"\\\"\\n      POWERBI_CLIENT_SECRET: \\\"\\\"\\n      POWERBI_DATASET_ID: \\\"\\\"\\n      POWERBI_GROUP_ID: \\\"\\\"\\n      POWERBI_SCOPE: https://analysis.windows.net/powerbi/api/.default\\n      POWERBI_TENANT_ID: \\\"\\\"\\n    healthcheck:\\n      test:\\n        - CMD\\n        - python\\n        - -c\\n        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=5)\\n      timeout: 10s\\n      interval: 30s\\n      retries: 3\\n    networks:\\n      default: null\\n    ports:\\n      - mode: ingress\\n        target: 8001\\n        published: \\\"8001\\\"\\n        protocol: tcp\\n  ui:\\n    build:\\n      context: D:\\\\powerbi-dax-assistant\\n      dockerfile: deployment/Dockerfile.ui\\n    container_name: powerbi-dax-assistant-ui\\n    depends_on:\\n      backend:\\n        condition: service_started\\n        required: true\\n    environment:\\n      DAX_ASSISTANT_API_URL: http://backend:8001\\n      POWERBI_REPORT_URL: \\\"\\\"\\n    networks:\\n      default: null\\n    ports:\\n      - mode: ingress\\n        target: 8501\\n        published: \\\"8501\\\"\\n        protocol: tcp\\nnetworks:\\n  default:\\n    name: deployment_default\\n\"\n    }\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "D:\\powerbi-dax-assistant\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "passed": true,
+      "returncode": 0,
+      "stdout_tail": "........................................................................ [ 87%]\n..........                                                               [100%]\n82 passed in 6.32s\n",
+      "stderr_tail": ""
+    }
+  ],
+  "docker_live_included": false
+}

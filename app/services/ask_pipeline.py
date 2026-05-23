@@ -7,6 +7,7 @@ from typing import Any, Callable
 
 from app.services.executor import PowerBIExecutor
 from app.services.explainer import explain_result
+from app.services.repair import repair_dax
 
 
 class AskPipelineError(RuntimeError):
@@ -214,6 +215,26 @@ def answer_question(
 
     validation = validate_generated_dax(dax)
 
+    repair_attempts: list[dict[str, Any]] = []
+    max_repair_attempts = int(
+        (validation.get("repair_context") or {}).get("max_repair_attempts", 2)
+    )
+
+    while not validation_passed(validation) and len(repair_attempts) < max_repair_attempts:
+        attempt = repair_dax(
+            question=question,
+            dax=dax,
+            validation=validation,
+            attempt=len(repair_attempts) + 1,
+        )
+        repair_attempts.append(attempt.to_dict())
+
+        if not attempt.applied or attempt.dax_after == dax:
+            break
+
+        dax = attempt.dax_after
+        validation = validate_generated_dax(dax)
+
     if not validation_passed(validation):
         elapsed_ms = int((time.perf_counter() - started) * 1000)
         return {
@@ -221,6 +242,7 @@ def answer_question(
             "dax": dax,
             "generation": generation_dict,
             "validation": validation,
+            "repair_attempts": repair_attempts,
             "result": {
                 "columns": [],
                 "rows": [],
@@ -230,7 +252,7 @@ def answer_question(
             "explanation": "The generated DAX did not pass validation, so it was not executed.",
             "confidence": 0.0,
             "elapsed_ms": elapsed_ms,
-            "repaired": False,
+            "repaired": any(attempt.get("applied") for attempt in repair_attempts),
         }
 
     active_executor = executor or PowerBIExecutor()
@@ -249,9 +271,10 @@ def answer_question(
         "dax": dax,
         "generation": generation_dict,
         "validation": validation,
+        "repair_attempts": repair_attempts,
         "result": execution_result,
         "explanation": explanation,
         "confidence": compute_confidence(validation, execution_result),
         "elapsed_ms": elapsed_ms,
-        "repaired": False,
+        "repaired": any(attempt.get("applied") for attempt in repair_attempts),
     }

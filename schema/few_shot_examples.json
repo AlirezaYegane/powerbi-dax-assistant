@@ -1,0 +1,27 @@
+[
+  {
+    "question": "Total sales overall",
+    "intent": "total_sales",
+    "dax": "EVALUATE\nROW(\"Total Sales\", [Total Sales])"
+  },
+  {
+    "question": "Total sales by product category",
+    "intent": "sales_by_category",
+    "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Product'[Category],\n    \"Total Sales\", [Total Sales]\n)\nORDER BY [Total Sales] DESC"
+  },
+  {
+    "question": "Top 10 customers by sales",
+    "intent": "top_customers_by_sales",
+    "dax": "EVALUATE\nTOPN(\n    10,\n    SUMMARIZECOLUMNS(\n        'Customer'[CustomerKey],\n        \"Total Sales\", [Total Sales]\n    ),\n    [Total Sales], DESC\n)\nORDER BY [Total Sales] DESC"
+  },
+  {
+    "question": "Gross margin % by category",
+    "intent": "gross_margin_percent_by_category",
+    "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Product'[Category],\n    \"Gross Margin %\", [Gross Margin %]\n)\nORDER BY [Gross Margin %] DESC"
+  },
+  {
+    "question": "Sales YTD as of last month",
+    "intent": "sales_ytd",
+    "dax": "EVALUATE\nROW(\"Sales YTD\", [Sales YTD])"
+  }
+]

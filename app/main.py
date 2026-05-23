@@ -1,4 +1,5 @@
 from __future__ import annotations
+from app.services.prompt_builder import build_prompt_context
 from app.services.generator import generate_dax
 
 from fastapi import FastAPI, HTTPException
@@ -74,4 +75,16 @@ class GenerateDaxResponse(BaseModel):
 @app.post("/generate-dax", response_model=GenerateDaxResponse)
 def generate_dax_endpoint(payload: GenerateDaxRequest) -> dict[str, object]:
     return generate_dax(payload.question)
+
+class PromptContextRequest(BaseModel):
+    question: str
+    candidate_dax: str | None = None
+
+
+@app.post("/generate-dax/prompt-context")
+def generate_dax_prompt_context_endpoint(payload: PromptContextRequest) -> dict[str, object]:
+    return build_prompt_context(
+        question=payload.question,
+        candidate_dax=payload.candidate_dax,
+    )
 

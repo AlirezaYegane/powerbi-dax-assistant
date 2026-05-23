@@ -1,13 +1,19 @@
 from __future__ import annotations
 
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
 
 from app.services.schema_service import SchemaServiceError, get_schema_response, load_model_card
+from app.services.validator import validate_dax
+
+
+class ValidateDaxRequest(BaseModel):
+    dax: str = Field(..., min_length=1)
 
 
 app = FastAPI(
     title="Power BI DAX Assistant API",
-    version="0.2.0",
+    version="0.3.0",
     description="Backend API for schema-grounded natural language to DAX assistant.",
 )
 
@@ -44,3 +50,9 @@ def schema_allow_list() -> dict[str, object]:
         return get_schema_response()["allow_list"]
     except SchemaServiceError as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@app.post("/validate-dax")
+def validate_dax_endpoint(payload: ValidateDaxRequest) -> dict[str, object]:
+    result = validate_dax(payload.dax)
+    return result.to_dict()

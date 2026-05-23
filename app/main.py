@@ -1,4 +1,5 @@
 from __future__ import annotations
+from app.services.generator import generate_dax
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
@@ -56,3 +57,21 @@ def schema_allow_list() -> dict[str, object]:
 def validate_dax_endpoint(payload: ValidateDaxRequest) -> dict[str, object]:
     result = validate_dax(payload.dax)
     return result.to_dict()
+
+class GenerateDaxRequest(BaseModel):
+    question: str
+
+
+class GenerateDaxResponse(BaseModel):
+    question: str
+    dax: str
+    intent: str
+    confidence: float
+    matched_terms: list[str]
+    warnings: list[str]
+
+
+@app.post("/generate-dax", response_model=GenerateDaxResponse)
+def generate_dax_endpoint(payload: GenerateDaxRequest) -> dict[str, object]:
+    return generate_dax(payload.question)
+

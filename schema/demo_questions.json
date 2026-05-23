@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "acceptance_threshold": 0.8,
+  "questions": [
+    "Total sales overall",
+    "Total sales by product category",
+    "Top 10 customers by sales",
+    "Sales by region",
+    "Monthly sales trend for 2023",
+    "Year-over-year sales growth",
+    "Gross margin % by category",
+    "Average order value by region",
+    "Number of distinct customers",
+    "Top 5 products by quantity sold",
+    "Sales YTD as of last month",
+    "Which category has the highest margin %?",
+    "Sales by store",
+    "Quarterly sales for the last two years",
+    "Compare this year vs last year total sales",
+    "Bottom 10 products by sales",
+    "Sales contribution % by category",
+    "Average sales per customer",
+    "Sales by category and region",
+    "Highest sales month in 2023"
+  ]
+}

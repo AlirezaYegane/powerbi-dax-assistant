@@ -287,6 +287,15 @@ ORDER BY [Total Sales] DESC
 """,
         )
 
+    if "ytd" in q or "year to date" in q:
+        return _result(
+            question=original_question,
+            intent="sales_ytd",
+            confidence=0.9,
+            matched_terms=["ytd"],
+            dax='EVALUATE\nROW("Sales YTD", [Sales YTD])',
+        )
+
     if ("monthly" in q or "month" in q) and ("trend" in q or "sales" in q):
         return _result(
             question=original_question,
@@ -350,14 +359,6 @@ ROW(
 """,
         )
 
-    if "ytd" in q or "year to date" in q:
-        return _result(
-            question=original_question,
-            intent="sales_ytd",
-            confidence=0.9,
-            matched_terms=["ytd"],
-            dax='EVALUATE\nROW("Sales YTD", [Sales YTD])',
-        )
 
     if "contribution" in q and "category" in q:
         return _result(
@@ -478,3 +479,4 @@ ORDER BY [Total Sales] DESC
         warnings=["No precise deterministic intent matched. Returned a safe default total sales query."],
         dax='EVALUATE\nROW("Total Sales", [Total Sales])',
     )
+

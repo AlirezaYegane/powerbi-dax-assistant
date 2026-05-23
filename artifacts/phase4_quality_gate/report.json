@@ -1,0 +1,503 @@
+{
+  "generated_at_utc": "2026-05-23T05:11:27.580468+00:00",
+  "phase": "4.3",
+  "name": "Generator Quality Gate",
+  "total_questions": 20,
+  "generated_count": 20,
+  "validation_passed_count": 20,
+  "first_try_pass_rate": 1.0,
+  "acceptance_threshold": 0.8,
+  "gate_passed": true,
+  "rows": [
+    {
+      "index": 1,
+      "question": "Total sales overall",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "total_sales",
+      "confidence": 0.9,
+      "matched_terms": [
+        "sales/revenue"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nROW(\"Total Sales\", [Total Sales])",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "single_row",
+      "validation_errors": [],
+      "validation_warnings": []
+    },
+    {
+      "index": 2,
+      "question": "Total sales by product category",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "sales_by_category",
+      "confidence": 0.95,
+      "matched_terms": [
+        "category",
+        "sales"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Product'[Category],\n    \"Total Sales\", [Total Sales]\n)\nORDER BY [Total Sales] DESC",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "summarizecolumns",
+      "validation_errors": [],
+      "validation_warnings": [
+        {
+          "code": "POTENTIALLY_UNBOUNDED_GROUPING",
+          "message": "SUMMARIZECOLUMNS can return many rows. Consider TOPN or a row limit. Configured max_rows is 500.",
+          "severity": "warning",
+          "suggestion": null
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "question": "Top 10 customers by sales",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "top_customers_by_sales",
+      "confidence": 0.94,
+      "matched_terms": [
+        "top",
+        "customers",
+        "sales"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nTOPN(\n    10,\n    SUMMARIZECOLUMNS(\n        'Customer'[CustomerName],\n        \"Total Sales\", [Total Sales]\n    ),\n    [Total Sales], DESC\n)\nORDER BY [Total Sales] DESC",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "topn",
+      "validation_errors": [],
+      "validation_warnings": []
+    },
+    {
+      "index": 4,
+      "question": "Sales by region",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "sales_by_region",
+      "confidence": 0.9,
+      "matched_terms": [
+        "region",
+        "sales"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Store'[Region],\n    \"Total Sales\", [Total Sales]\n)\nORDER BY [Total Sales] DESC",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "summarizecolumns",
+      "validation_errors": [],
+      "validation_warnings": [
+        {
+          "code": "POTENTIALLY_UNBOUNDED_GROUPING",
+          "message": "SUMMARIZECOLUMNS can return many rows. Consider TOPN or a row limit. Configured max_rows is 500.",
+          "severity": "warning",
+          "suggestion": null
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "question": "Monthly sales trend for 2023",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "monthly_sales_trend",
+      "confidence": 0.9,
+      "matched_terms": [
+        "monthly",
+        "sales"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nFILTER(\n    SUMMARIZECOLUMNS(\n        'Date'[Year],\n        'Date'[MonthNumber],\n        'Date'[MonthName],\n        \"Total Sales\", [Total Sales]\n    ),\n    'Date'[Year] = 2023\n)\nORDER BY 'Date'[MonthNumber]",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "summarizecolumns",
+      "validation_errors": [],
+      "validation_warnings": [
+        {
+          "code": "POTENTIALLY_UNBOUNDED_GROUPING",
+          "message": "SUMMARIZECOLUMNS can return many rows. Consider TOPN or a row limit. Configured max_rows is 500.",
+          "severity": "warning",
+          "suggestion": null
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "question": "Year-over-year sales growth",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "sales_yoy_percent",
+      "confidence": 0.93,
+      "matched_terms": [
+        "year over year"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nROW(\"Sales YoY %\", [Sales YoY %])",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "single_row",
+      "validation_errors": [],
+      "validation_warnings": []
+    },
+    {
+      "index": 7,
+      "question": "Gross margin % by category",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "gross_margin_percent_by_category",
+      "confidence": 0.94,
+      "matched_terms": [
+        "gross margin",
+        "category"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Product'[Category],\n    \"Gross Margin %\", [Gross Margin %]\n)\nORDER BY [Gross Margin %] DESC",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "summarizecolumns",
+      "validation_errors": [],
+      "validation_warnings": [
+        {
+          "code": "POTENTIALLY_UNBOUNDED_GROUPING",
+          "message": "SUMMARIZECOLUMNS can return many rows. Consider TOPN or a row limit. Configured max_rows is 500.",
+          "severity": "warning",
+          "suggestion": null
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "question": "Average order value by region",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "average_order_value_by_region_or_store",
+      "confidence": 0.92,
+      "matched_terms": [
+        "average order value",
+        "region/store"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Store'[Region],\n    \"Avg Order Value\", [Avg Order Value]\n)\nORDER BY [Avg Order Value] DESC",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "summarizecolumns",
+      "validation_errors": [],
+      "validation_warnings": [
+        {
+          "code": "POTENTIALLY_UNBOUNDED_GROUPING",
+          "message": "SUMMARIZECOLUMNS can return many rows. Consider TOPN or a row limit. Configured max_rows is 500.",
+          "severity": "warning",
+          "suggestion": null
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "question": "Number of distinct customers",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "customer_count",
+      "confidence": 0.95,
+      "matched_terms": [
+        "customer",
+        "count"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nROW(\"Customer Count\", [Customer Count])",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "single_row",
+      "validation_errors": [],
+      "validation_warnings": []
+    },
+    {
+      "index": 10,
+      "question": "Top 5 products by quantity sold",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "top_products_by_quantity",
+      "confidence": 0.94,
+      "matched_terms": [
+        "top",
+        "products",
+        "quantity"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nTOPN(\n    5,\n    SUMMARIZECOLUMNS(\n        'Product'[ProductName],\n        \"Total Quantity\", [Total Quantity]\n    ),\n    [Total Quantity], DESC\n)\nORDER BY [Total Quantity] DESC",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "topn",
+      "validation_errors": [],
+      "validation_warnings": []
+    },
+    {
+      "index": 11,
+      "question": "Sales YTD as of last month",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "sales_ytd",
+      "confidence": 0.9,
+      "matched_terms": [
+        "ytd"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nROW(\"Sales YTD\", [Sales YTD])",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "single_row",
+      "validation_errors": [],
+      "validation_warnings": []
+    },
+    {
+      "index": 12,
+      "question": "Which category has the highest margin %?",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "gross_margin_percent_by_category",
+      "confidence": 0.94,
+      "matched_terms": [
+        "gross margin",
+        "category"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Product'[Category],\n    \"Gross Margin %\", [Gross Margin %]\n)\nORDER BY [Gross Margin %] DESC",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "summarizecolumns",
+      "validation_errors": [],
+      "validation_warnings": [
+        {
+          "code": "POTENTIALLY_UNBOUNDED_GROUPING",
+          "message": "SUMMARIZECOLUMNS can return many rows. Consider TOPN or a row limit. Configured max_rows is 500.",
+          "severity": "warning",
+          "suggestion": null
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "question": "Sales by store",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "sales_by_store",
+      "confidence": 0.9,
+      "matched_terms": [
+        "store",
+        "sales"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Store'[StoreName],\n    \"Total Sales\", [Total Sales]\n)\nORDER BY [Total Sales] DESC",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "summarizecolumns",
+      "validation_errors": [],
+      "validation_warnings": [
+        {
+          "code": "POTENTIALLY_UNBOUNDED_GROUPING",
+          "message": "SUMMARIZECOLUMNS can return many rows. Consider TOPN or a row limit. Configured max_rows is 500.",
+          "severity": "warning",
+          "suggestion": null
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "question": "Quarterly sales for the last two years",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "quarterly_sales",
+      "confidence": 0.9,
+      "matched_terms": [
+        "quarterly",
+        "sales"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Date'[Year],\n    'Date'[Quarter],\n    \"Total Sales\", [Total Sales]\n)\nORDER BY 'Date'[Year], 'Date'[Quarter]",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "summarizecolumns",
+      "validation_errors": [],
+      "validation_warnings": [
+        {
+          "code": "POTENTIALLY_UNBOUNDED_GROUPING",
+          "message": "SUMMARIZECOLUMNS can return many rows. Consider TOPN or a row limit. Configured max_rows is 500.",
+          "severity": "warning",
+          "suggestion": null
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "question": "Compare this year vs last year total sales",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "compare_this_year_vs_last_year",
+      "confidence": 0.88,
+      "matched_terms": [
+        "this year",
+        "last year"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nROW(\n    \"Total Sales\", [Total Sales],\n    \"Sales LY\", [Sales LY],\n    \"Sales YoY %\", [Sales YoY %]\n)",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "single_row",
+      "validation_errors": [],
+      "validation_warnings": []
+    },
+    {
+      "index": 16,
+      "question": "Bottom 10 products by sales",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "bottom_products_by_sales",
+      "confidence": 0.94,
+      "matched_terms": [
+        "bottom",
+        "products",
+        "sales"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nTOPN(\n    10,\n    SUMMARIZECOLUMNS(\n        'Product'[ProductName],\n        \"Total Sales\", [Total Sales]\n    ),\n    [Total Sales], ASC\n)\nORDER BY [Total Sales] ASC",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "topn",
+      "validation_errors": [],
+      "validation_warnings": []
+    },
+    {
+      "index": 17,
+      "question": "Sales contribution % by category",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "sales_contribution_by_category",
+      "confidence": 0.86,
+      "matched_terms": [
+        "contribution",
+        "category"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nADDCOLUMNS(\n    SUMMARIZECOLUMNS(\n        'Product'[Category],\n        \"Total Sales\", [Total Sales]\n    ),\n    \"Sales Contribution %\", DIVIDE([Total Sales], CALCULATE([Total Sales], ALL('Product'[Category])))\n)\nORDER BY [Total Sales] DESC",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "summarizecolumns",
+      "validation_errors": [],
+      "validation_warnings": [
+        {
+          "code": "POTENTIALLY_UNBOUNDED_GROUPING",
+          "message": "SUMMARIZECOLUMNS can return many rows. Consider TOPN or a row limit. Configured max_rows is 500.",
+          "severity": "warning",
+          "suggestion": null
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "question": "Average sales per customer",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "average_sales_per_customer",
+      "confidence": 0.88,
+      "matched_terms": [
+        "sales per customer"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nROW(\n    \"Average Sales per Customer\", DIVIDE([Total Sales], [Customer Count])\n)",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "single_row",
+      "validation_errors": [],
+      "validation_warnings": []
+    },
+    {
+      "index": 19,
+      "question": "Sales by category and region",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "sales_by_category_and_region",
+      "confidence": 0.9,
+      "matched_terms": [
+        "category",
+        "region"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Product'[Category],\n    'Store'[Region],\n    \"Total Sales\", [Total Sales]\n)\nORDER BY [Total Sales] DESC",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "summarizecolumns",
+      "validation_errors": [],
+      "validation_warnings": [
+        {
+          "code": "POTENTIALLY_UNBOUNDED_GROUPING",
+          "message": "SUMMARIZECOLUMNS can return many rows. Consider TOPN or a row limit. Configured max_rows is 500.",
+          "severity": "warning",
+          "suggestion": null
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "question": "Highest sales month in 2023",
+      "generation_ok": true,
+      "generation_status_code": 200,
+      "validation_ok": true,
+      "validation_passed": true,
+      "intent": "highest_sales_month",
+      "confidence": 0.9,
+      "matched_terms": [
+        "highest",
+        "month",
+        "sales"
+      ],
+      "generation_warnings": [],
+      "dax": "EVALUATE\nTOPN(\n    1,\n    SUMMARIZECOLUMNS(\n        'Date'[Year],\n        'Date'[MonthNumber],\n        'Date'[MonthName],\n        \"Total Sales\", [Total Sales]\n    ),\n    [Total Sales], DESC\n)\nORDER BY [Total Sales] DESC",
+      "validation_status_code": 200,
+      "validation_status": "passed",
+      "query_shape": "topn",
+      "validation_errors": [],
+      "validation_warnings": []
+    }
+  ]
+}

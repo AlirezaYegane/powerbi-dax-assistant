@@ -26,18 +26,22 @@ class ValidationIssue:
 class ValidationResult:
     status: str
     normalized_dax: str
+    query_shape: str
     errors: list[ValidationIssue] = field(default_factory=list)
     warnings: list[ValidationIssue] = field(default_factory=list)
     references: dict[str, list[str]] = field(default_factory=dict)
+    repair_context: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "status": self.status,
             "passed": self.status == "passed",
             "normalized_dax": self.normalized_dax,
+            "query_shape": self.query_shape,
             "errors": [asdict(error) for error in self.errors],
             "warnings": [asdict(warning) for warning in self.warnings],
             "references": self.references,
+            "repair_context": self.repair_context,
         }
 
 
@@ -85,18 +89,30 @@ def normalize_dax(dax: str) -> str:
     return normalized
 
 
+def strip_dax_comments(dax: str) -> str:
+    without_block_comments = re.sub(r"/\*.*?\*/", "", dax, flags=re.DOTALL)
+    without_dash_comments = re.sub(r"(?m)--.*$", "", without_block_comments)
+    without_slash_comments = re.sub(r"(?m)//.*$", "", without_dash_comments)
+    return without_slash_comments.strip()
+
+
+def mask_double_quoted_strings(text: str) -> str:
+    return re.sub(r'"(?:[^"]|"")*"', '""', text)
+
+
 def is_markdown_wrapped(dax: str) -> bool:
     stripped = dax.strip()
     return stripped.startswith("```") or stripped.endswith("```")
 
 
 def has_multiple_statements(dax: str) -> bool:
-    stripped = dax.strip()
+    commentless = strip_dax_comments(dax)
+    masked = mask_double_quoted_strings(commentless).strip()
 
-    if stripped.endswith(";"):
-        stripped = stripped[:-1]
+    if masked.endswith(";"):
+        masked = masked[:-1].strip()
 
-    return ";" in stripped
+    return ";" in masked
 
 
 def extract_column_references(dax: str) -> list[tuple[str, str, int, int]]:
@@ -106,7 +122,10 @@ def extract_column_references(dax: str) -> list[tuple[str, str, int, int]]:
     for match in quoted_pattern.finditer(dax):
         references.append((match.group(1), match.group(2), match.start(), match.end()))
 
-    unquoted_pattern = re.compile(r"(?<!')\b([A-Za-z_][A-Za-z0-9_]*)\s*\[([^\]]+)\]")
+    # Unquoted table-column references must be tight like Sales[Amount].
+    # Do not allow whitespace here, otherwise ORDER BY [Measure] is incorrectly
+    # parsed as table "BY" + column "[Measure]".
+    unquoted_pattern = re.compile(r"(?<!')\b([A-Za-z_][A-Za-z0-9_]*)\[([^\]]+)\]")
     for match in unquoted_pattern.finditer(dax):
         references.append((match.group(1), match.group(2), match.start(), match.end()))
 
@@ -130,8 +149,74 @@ def extract_measure_references(
     return references
 
 
+def get_evaluate_expression(dax: str) -> str:
+    expression = re.sub(r"^\s*EVALUATE\s+", "", dax, flags=re.IGNORECASE).strip()
+    expression = re.split(r"\bORDER\s+BY\b", expression, maxsplit=1, flags=re.IGNORECASE)[0].strip()
+    return expression
+
+
+def detect_direct_table_expression(dax: str) -> str | None:
+    expression = get_evaluate_expression(dax)
+    match = re.fullmatch(r"'?([A-Za-z_][A-Za-z0-9_ ]*)'?", expression)
+
+    if not match:
+        return None
+
+    return match.group(1).strip()
+
+
+def extract_bare_table_references(dax: str) -> list[tuple[str, str]]:
+    references: list[tuple[str, str]] = []
+
+    direct_table = detect_direct_table_expression(dax)
+    if direct_table:
+        references.append((direct_table, "direct_evaluate"))
+
+    context_patterns = [
+        (
+            re.compile(
+                r"\b(?:FILTER|ALL|VALUES|DISTINCT)\s*\(\s*'?([A-Za-z_][A-Za-z0-9_ ]*)'?(?=\s*(?:,|\)))",
+                flags=re.IGNORECASE,
+            ),
+            "table_function",
+        ),
+        (
+            re.compile(
+                r"\bTOPN\s*\(\s*(?:\d+|[A-Za-z_][A-Za-z0-9_]*)\s*,\s*'?([A-Za-z_][A-Za-z0-9_ ]*)'?(?=\s*(?:,|\)))",
+                flags=re.IGNORECASE,
+            ),
+            "topn_table_argument",
+        ),
+    ]
+
+    for pattern, context in context_patterns:
+        for match in pattern.finditer(dax):
+            table_name = match.group(1).strip()
+            if table_name:
+                references.append((table_name, context))
+
+    unique: list[tuple[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+
+    for item in references:
+        if item not in seen:
+            unique.append(item)
+            seen.add(item)
+
+    return unique
+
+
+def extract_topn_values(dax: str) -> list[int]:
+    values: list[int] = []
+
+    for match in re.finditer(r"\bTOPN\s*\(\s*(\d+)", dax, flags=re.IGNORECASE):
+        values.append(int(match.group(1)))
+
+    return values
+
+
 def suggest_table(table_name: str, index: SchemaIndex) -> str | None:
-    matches = get_close_matches(table_name, index.tables.values(), n=1, cutoff=0.65)
+    matches = get_close_matches(table_name, list(index.tables.values()), n=1, cutoff=0.65)
     return matches[0] if matches else None
 
 
@@ -154,18 +239,18 @@ def suggest_column(table_name: str, column_name: str, index: SchemaIndex) -> str
 
 
 def suggest_measure(measure_name: str, index: SchemaIndex) -> str | None:
-    matches = get_close_matches(measure_name, index.measures.values(), n=1, cutoff=0.65)
+    matches = get_close_matches(measure_name, list(index.measures.values()), n=1, cutoff=0.65)
     return f"[{matches[0]}]" if matches else None
 
 
 def validate_structure(
     raw_dax: str,
-    normalized_dax: str,
+    parse_dax: str,
     limits: dict[str, Any],
 ) -> list[ValidationIssue]:
     errors: list[ValidationIssue] = []
 
-    if not normalized_dax:
+    if not parse_dax:
         errors.append(
             ValidationIssue(
                 code="EMPTY_DAX",
@@ -183,7 +268,7 @@ def validate_structure(
             )
         )
 
-    if limits.get("require_evaluate", True) and not normalized_dax.upper().startswith("EVALUATE"):
+    if limits.get("require_evaluate", True) and not parse_dax.upper().startswith("EVALUATE"):
         errors.append(
             ValidationIssue(
                 code="MISSING_EVALUATE",
@@ -200,7 +285,7 @@ def validate_structure(
             )
         )
 
-    upper_dax = normalized_dax.upper()
+    upper_dax = parse_dax.upper()
     for pattern in limits.get("blocked_patterns", []):
         if pattern.upper() in upper_dax:
             errors.append(
@@ -223,7 +308,7 @@ def validate_structure(
 
 
 def validate_references(
-    normalized_dax: str,
+    parse_dax: str,
     index: SchemaIndex,
 ) -> tuple[list[ValidationIssue], dict[str, list[str]]]:
     errors: list[ValidationIssue] = []
@@ -231,7 +316,7 @@ def validate_references(
     referenced_columns: set[str] = set()
     referenced_measures: set[str] = set()
 
-    column_refs = extract_column_references(normalized_dax)
+    column_refs = extract_column_references(parse_dax)
     column_spans = [(start, end) for _, _, start, end in column_refs]
 
     for table_name, column_name, _, _ in column_refs:
@@ -263,7 +348,7 @@ def validate_references(
         real_table, real_column = canonical_column
         referenced_columns.add(f"'{real_table}'[{real_column}]")
 
-    measure_refs = extract_measure_references(normalized_dax, column_spans)
+    measure_refs = extract_measure_references(parse_dax, column_spans)
 
     for measure_name, _, _ in measure_refs:
         canonical_measure = index.measures.get(measure_name.lower())
@@ -280,6 +365,21 @@ def validate_references(
 
         referenced_measures.add(f"[{canonical_measure}]")
 
+    for table_name, context in extract_bare_table_references(parse_dax):
+        canonical_table = index.tables.get(table_name.lower())
+
+        if not canonical_table:
+            errors.append(
+                ValidationIssue(
+                    code="UNKNOWN_TABLE",
+                    message=f"Unknown table reference in {context}: {table_name}",
+                    suggestion=suggest_table(table_name, index),
+                )
+            )
+            continue
+
+        referenced_tables.add(canonical_table)
+
     references = {
         "tables": sorted(referenced_tables),
         "columns": sorted(referenced_columns),
@@ -289,28 +389,65 @@ def validate_references(
     return errors, references
 
 
+def detect_query_shape(parse_dax: str) -> str:
+    upper_dax = parse_dax.upper()
+
+    if detect_direct_table_expression(parse_dax):
+        return "direct_table_export"
+
+    if re.search(r"\bTOPN\s*\(", upper_dax):
+        return "topn"
+
+    if re.search(r"\bSUMMARIZECOLUMNS\s*\(", upper_dax):
+        return "summarizecolumns"
+
+    if re.search(r"\bROW\s*\(", upper_dax):
+        return "single_row"
+
+    return "unknown"
+
+
 def validate_safety(
-    normalized_dax: str,
+    parse_dax: str,
     index: SchemaIndex,
     limits: dict[str, Any],
 ) -> tuple[list[ValidationIssue], list[ValidationIssue]]:
     errors: list[ValidationIssue] = []
     warnings: list[ValidationIssue] = []
 
-    after_evaluate = re.sub(r"^\s*EVALUATE\s+", "", normalized_dax, flags=re.IGNORECASE).strip()
-    after_evaluate_lower = after_evaluate.lower().strip("'")
-
-    for table_name in index.tables.values():
-        if after_evaluate_lower == table_name.lower():
+    direct_table = detect_direct_table_expression(parse_dax)
+    if direct_table:
+        canonical_table = index.tables.get(direct_table.lower())
+        if canonical_table:
             errors.append(
                 ValidationIssue(
                     code="UNBOUNDED_TABLE_EXPORT",
-                    message=f"Direct full-table export is not allowed: {table_name}",
+                    message=f"Direct full-table export is not allowed: {canonical_table}",
                     suggestion="Use TOPN, SUMMARIZECOLUMNS, or ROW to keep results bounded.",
                 )
             )
 
-    if "SUMMARIZECOLUMNS" in normalized_dax.upper() and "TOPN" not in normalized_dax.upper():
+    max_top_n = int(limits.get("max_top_n", 100))
+    for top_n in extract_topn_values(parse_dax):
+        if top_n <= 0:
+            errors.append(
+                ValidationIssue(
+                    code="INVALID_TOPN_VALUE",
+                    message=f"TOPN value must be positive, received {top_n}.",
+                    suggestion="Use a positive TOPN value such as 5, 10, or 20.",
+                )
+            )
+        elif top_n > max_top_n:
+            errors.append(
+                ValidationIssue(
+                    code="TOPN_LIMIT_EXCEEDED",
+                    message=f"TOPN value {top_n} exceeds configured max_top_n {max_top_n}.",
+                    suggestion=f"Use TOPN({max_top_n}, ...) or lower.",
+                )
+            )
+
+    upper_dax = parse_dax.upper()
+    if "SUMMARIZECOLUMNS" in upper_dax and "TOPN(" not in upper_dax:
         warnings.append(
             ValidationIssue(
                 code="POTENTIALLY_UNBOUNDED_GROUPING",
@@ -322,7 +459,85 @@ def validate_safety(
             )
         )
 
+    if "ORDER BY" in upper_dax and not any(token in upper_dax for token in ["TOPN(", "SUMMARIZECOLUMNS", "ROW("]):
+        warnings.append(
+            ValidationIssue(
+                code="ORDER_BY_WITH_UNKNOWN_SHAPE",
+                message="ORDER BY is present, but the query shape is not one of the preferred bounded patterns.",
+                severity="warning",
+                suggestion="Prefer ORDER BY with TOPN or SUMMARIZECOLUMNS.",
+            )
+        )
+
     return errors, warnings
+
+
+def repair_hints_for_errors(errors: list[ValidationIssue]) -> list[str]:
+    hints: list[str] = []
+
+    for error in errors:
+        if error.code == "MISSING_EVALUATE":
+            hints.append("Start the query with EVALUATE.")
+        elif error.code == "UNKNOWN_COLUMN":
+            hints.append("Replace fake columns with exact schema allow-list columns.")
+        elif error.code == "UNKNOWN_MEASURE":
+            hints.append("Replace fake measures with exact schema allow-list measures.")
+        elif error.code == "UNKNOWN_TABLE":
+            hints.append("Use only tables from the model card.")
+        elif error.code == "UNBOUNDED_TABLE_EXPORT":
+            hints.append("Avoid EVALUATE TableName. Use TOPN, ROW, or SUMMARIZECOLUMNS.")
+        elif error.code == "TOPN_LIMIT_EXCEEDED":
+            hints.append("Lower TOPN to the configured max_top_n value.")
+        elif error.code == "MARKDOWN_NOT_ALLOWED":
+            hints.append("Return raw DAX only, without markdown fences.")
+        elif error.code == "MULTI_STATEMENT_NOT_ALLOWED":
+            hints.append("Return exactly one DAX query statement.")
+
+    deduped: list[str] = []
+    seen: set[str] = set()
+
+    for hint in hints:
+        if hint not in seen:
+            deduped.append(hint)
+            seen.add(hint)
+
+    return deduped
+
+
+def build_repair_context(
+    errors: list[ValidationIssue],
+    warnings: list[ValidationIssue],
+    references: dict[str, list[str]],
+    limits: dict[str, Any],
+    query_shape: str,
+) -> dict[str, Any]:
+    suggested_replacements = [
+        {
+            "code": error.code,
+            "message": error.message,
+            "suggestion": error.suggestion,
+        }
+        for error in errors
+        if error.suggestion
+    ]
+
+    return {
+        "can_attempt_repair": bool(errors),
+        "max_repair_attempts": int(limits.get("max_repair_attempts", 2)),
+        "query_shape": query_shape,
+        "error_codes": [error.code for error in errors],
+        "warning_codes": [warning.code for warning in warnings],
+        "suggested_replacements": suggested_replacements,
+        "hints": repair_hints_for_errors(errors),
+        "references_detected": references,
+        "policy": {
+            "require_evaluate": bool(limits.get("require_evaluate", True)),
+            "allow_multiple_statements": bool(limits.get("allow_multiple_statements", False)),
+            "allow_measure_definitions": bool(limits.get("allow_measure_definitions", False)),
+            "max_rows": int(limits.get("max_rows", 500)),
+            "max_top_n": int(limits.get("max_top_n", 100)),
+        },
+    }
 
 
 def validate_dax(dax: str) -> ValidationResult:
@@ -331,25 +546,37 @@ def validate_dax(dax: str) -> ValidationResult:
     index = build_schema_index(model_card)
 
     normalized_dax = normalize_dax(dax)
+    parse_dax = strip_dax_comments(normalized_dax)
 
     errors: list[ValidationIssue] = []
     warnings: list[ValidationIssue] = []
 
-    errors.extend(validate_structure(dax, normalized_dax, limits))
+    errors.extend(validate_structure(dax, parse_dax, limits))
 
-    reference_errors, references = validate_references(normalized_dax, index)
+    reference_errors, references = validate_references(parse_dax, index)
     errors.extend(reference_errors)
 
-    safety_errors, safety_warnings = validate_safety(normalized_dax, index, limits)
+    safety_errors, safety_warnings = validate_safety(parse_dax, index, limits)
     errors.extend(safety_errors)
     warnings.extend(safety_warnings)
 
+    query_shape = detect_query_shape(parse_dax)
     status = "passed" if not errors else "failed"
+
+    repair_context = build_repair_context(
+        errors=errors,
+        warnings=warnings,
+        references=references,
+        limits=limits,
+        query_shape=query_shape,
+    )
 
     return ValidationResult(
         status=status,
         normalized_dax=normalized_dax,
+        query_shape=query_shape,
         errors=errors,
         warnings=warnings,
         references=references,
+        repair_context=repair_context,
     )

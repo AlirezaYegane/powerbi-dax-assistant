@@ -46,3 +46,34 @@ Blocked patterns such as DEFINE MEASURE
 Why this matters
 
 The assistant must never execute LLM-generated DAX unless the validator passes it first.
+
+## Phase 3.2 Hardening Additions
+
+The validator now also returns:
+
+- `query_shape`
+- `repair_context`
+- TOPN policy checks
+- direct fake table detection
+- direct full-table export rejection
+- ORDER BY reference validation
+- repair-friendly suggestions
+
+Supported query shapes:
+
+- `single_row`
+- `summarizecolumns`
+- `topn`
+- `direct_table_export`
+- `unknown`
+
+The `repair_context` payload is designed for the later auto-repair loop. It includes:
+
+- error codes
+- warning codes
+- suggested replacements
+- policy limits
+- detected references
+- repair hints
+
+This ensures Phase 5 can repair invalid generated DAX without executing unsafe or hallucinated queries.

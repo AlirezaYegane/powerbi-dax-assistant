@@ -44,3 +44,25 @@ def test_validate_dax_endpoint_rejects_fake_column() -> None:
 
     error_codes = {error["code"] for error in body["errors"]}
     assert "UNKNOWN_COLUMN" in error_codes
+
+def test_validate_dax_endpoint_returns_repair_context() -> None:
+    response = client.post(
+        "/validate-dax",
+        json={
+            "dax": """
+            EVALUATE
+            SUMMARIZECOLUMNS(
+                'Product'[Categry],
+                "Total Sales", [Total Sales]
+            )
+            """
+        },
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+
+    assert body["status"] == "failed"
+    assert body["query_shape"] == "summarizecolumns"
+    assert body["repair_context"]["can_attempt_repair"] is True
+    assert "UNKNOWN_COLUMN" in body["repair_context"]["error_codes"]

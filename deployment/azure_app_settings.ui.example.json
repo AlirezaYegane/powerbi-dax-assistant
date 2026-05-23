@@ -1,0 +1,17 @@
+{
+  "app": "powerbi-dax-assistant-ui",
+  "type": "azure_app_service_app_settings_template",
+  "settings": {
+    "DAX_ASSISTANT_API_URL": "https://<backend-app-name>.azurewebsites.net",
+    "POWERBI_REPORT_URL": "",
+    "STREAMLIT_SERVER_PORT": "8501",
+    "STREAMLIT_SERVER_ADDRESS": "0.0.0.0",
+    "STREAMLIT_BROWSER_GATHER_USAGE_STATS": "false",
+    "WEBSITES_PORT": "8501"
+  },
+  "notes": [
+    "Replace <backend-app-name> with the deployed backend App Service name.",
+    "POWERBI_REPORT_URL is optional until final dashboard/report polish.",
+    "WEBSITES_PORT tells Azure App Service which container port to route traffic to."
+  ]
+}

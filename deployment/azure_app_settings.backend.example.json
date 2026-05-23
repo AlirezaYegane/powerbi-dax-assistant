@@ -1,0 +1,20 @@
+{
+  "app": "powerbi-dax-assistant-backend",
+  "type": "azure_app_service_app_settings_template",
+  "settings": {
+    "POWERBI_TENANT_ID": "@Microsoft.KeyVault(SecretUri=https://<key-vault-name>.vault.azure.net/secrets/powerbi-tenant-id/)",
+    "POWERBI_CLIENT_ID": "@Microsoft.KeyVault(SecretUri=https://<key-vault-name>.vault.azure.net/secrets/powerbi-client-id/)",
+    "POWERBI_CLIENT_SECRET": "@Microsoft.KeyVault(SecretUri=https://<key-vault-name>.vault.azure.net/secrets/powerbi-client-secret/)",
+    "POWERBI_GROUP_ID": "@Microsoft.KeyVault(SecretUri=https://<key-vault-name>.vault.azure.net/secrets/powerbi-group-id/)",
+    "POWERBI_DATASET_ID": "@Microsoft.KeyVault(SecretUri=https://<key-vault-name>.vault.azure.net/secrets/powerbi-dataset-id/)",
+    "POWERBI_AUTHORITY_URL": "https://login.microsoftonline.com",
+    "POWERBI_SCOPE": "https://analysis.windows.net/powerbi/api/.default",
+    "SCHEMA_MODEL_CARD_PATH": "schema/model_card.json",
+    "WEBSITES_PORT": "8001"
+  },
+  "notes": [
+    "Replace <key-vault-name> with the deployed Azure Key Vault name.",
+    "Do not store raw secrets in this file.",
+    "WEBSITES_PORT tells Azure App Service which container port to route traffic to."
+  ]
+}

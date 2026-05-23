@@ -1,0 +1,346 @@
+{
+  "version": 1,
+  "model_name": "Power BI DAX Assistant Sales Model",
+  "generated_at_utc": "2026-05-23T04:39:17Z",
+  "source": {
+    "processed_data_dir": "data/processed",
+    "measures_file": "powerbi/measures.dax",
+    "note": "Generated from local Phase 1 assets. Keep this aligned with the published Power BI semantic model."
+  },
+  "tables": {
+    "Customer": {
+      "source_file": "data/processed/Customer.csv",
+      "row_sample_size": 100,
+      "columns": [
+        {
+          "name": "CustomerKey",
+          "data_type": "integer",
+          "semantic_type": "key"
+        },
+        {
+          "name": "CustomerName",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "Gender",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "AgeGroup",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "Segment",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "Country",
+          "data_type": "text",
+          "semantic_type": "quantity_or_count"
+        },
+        {
+          "name": "State",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "City",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        }
+      ]
+    },
+    "Date": {
+      "source_file": "data/processed/Date.csv",
+      "row_sample_size": 100,
+      "columns": [
+        {
+          "name": "DateKey",
+          "data_type": "integer",
+          "semantic_type": "key"
+        },
+        {
+          "name": "Date",
+          "data_type": "date",
+          "semantic_type": "date"
+        },
+        {
+          "name": "Year",
+          "data_type": "integer",
+          "semantic_type": "numeric"
+        },
+        {
+          "name": "Quarter",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "MonthNumber",
+          "data_type": "integer",
+          "semantic_type": "quantity_or_count"
+        },
+        {
+          "name": "MonthName",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "YearMonth",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "DayOfWeek",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "IsWeekend",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        }
+      ]
+    },
+    "Product": {
+      "source_file": "data/processed/Product.csv",
+      "row_sample_size": 100,
+      "columns": [
+        {
+          "name": "ProductKey",
+          "data_type": "integer",
+          "semantic_type": "key"
+        },
+        {
+          "name": "ProductName",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "Category",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "Subcategory",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "Brand",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "StandardCost",
+          "data_type": "decimal",
+          "semantic_type": "currency_or_amount"
+        },
+        {
+          "name": "UnitPrice",
+          "data_type": "decimal",
+          "semantic_type": "currency_or_amount"
+        }
+      ]
+    },
+    "Sales": {
+      "source_file": "data/processed/Sales.csv",
+      "row_sample_size": 100,
+      "columns": [
+        {
+          "name": "SalesKey",
+          "data_type": "integer",
+          "semantic_type": "key"
+        },
+        {
+          "name": "OrderID",
+          "data_type": "text",
+          "semantic_type": "key"
+        },
+        {
+          "name": "DateKey",
+          "data_type": "integer",
+          "semantic_type": "key"
+        },
+        {
+          "name": "OrderDate",
+          "data_type": "date",
+          "semantic_type": "date"
+        },
+        {
+          "name": "ProductKey",
+          "data_type": "integer",
+          "semantic_type": "key"
+        },
+        {
+          "name": "CustomerKey",
+          "data_type": "integer",
+          "semantic_type": "key"
+        },
+        {
+          "name": "StoreKey",
+          "data_type": "integer",
+          "semantic_type": "key"
+        },
+        {
+          "name": "Quantity",
+          "data_type": "integer",
+          "semantic_type": "quantity_or_count"
+        },
+        {
+          "name": "UnitPrice",
+          "data_type": "decimal",
+          "semantic_type": "currency_or_amount"
+        },
+        {
+          "name": "UnitCost",
+          "data_type": "decimal",
+          "semantic_type": "currency_or_amount"
+        },
+        {
+          "name": "DiscountPct",
+          "data_type": "decimal",
+          "semantic_type": "quantity_or_count"
+        },
+        {
+          "name": "SalesAmount",
+          "data_type": "decimal",
+          "semantic_type": "currency_or_amount"
+        },
+        {
+          "name": "CostAmount",
+          "data_type": "decimal",
+          "semantic_type": "currency_or_amount"
+        },
+        {
+          "name": "GrossMargin",
+          "data_type": "decimal",
+          "semantic_type": "currency_or_amount"
+        }
+      ]
+    },
+    "Store": {
+      "source_file": "data/processed/Store.csv",
+      "row_sample_size": 75,
+      "columns": [
+        {
+          "name": "StoreKey",
+          "data_type": "integer",
+          "semantic_type": "key"
+        },
+        {
+          "name": "StoreName",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "StoreType",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "Country",
+          "data_type": "text",
+          "semantic_type": "quantity_or_count"
+        },
+        {
+          "name": "State",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "City",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        },
+        {
+          "name": "Region",
+          "data_type": "text",
+          "semantic_type": "attribute"
+        }
+      ]
+    }
+  },
+  "measures": [
+    {
+      "name": "Total Sales",
+      "expression": ""
+    },
+    {
+      "name": "Total Quantity",
+      "expression": ""
+    },
+    {
+      "name": "Total Cost",
+      "expression": ""
+    },
+    {
+      "name": "Gross Margin",
+      "expression": ""
+    },
+    {
+      "name": "Gross Margin %",
+      "expression": ""
+    },
+    {
+      "name": "Sales LY",
+      "expression": ""
+    },
+    {
+      "name": "Sales YoY %",
+      "expression": ""
+    },
+    {
+      "name": "Sales YTD",
+      "expression": ""
+    },
+    {
+      "name": "Avg Order Value",
+      "expression": ""
+    },
+    {
+      "name": "Customer Count",
+      "expression": ""
+    }
+  ],
+  "relationships": [
+    {
+      "from_table": "Sales",
+      "from_column": "ProductKey",
+      "to_table": "Product",
+      "to_column": "ProductKey",
+      "cardinality": "many-to-one"
+    },
+    {
+      "from_table": "Sales",
+      "from_column": "CustomerKey",
+      "to_table": "Customer",
+      "to_column": "CustomerKey",
+      "cardinality": "many-to-one"
+    },
+    {
+      "from_table": "Sales",
+      "from_column": "StoreKey",
+      "to_table": "Store",
+      "to_column": "StoreKey",
+      "cardinality": "many-to-one"
+    },
+    {
+      "from_table": "Sales",
+      "from_column": "DateKey",
+      "to_table": "Date",
+      "to_column": "DateKey",
+      "cardinality": "many-to-one"
+    },
+    {
+      "from_table": "Sales",
+      "from_column": "OrderDate",
+      "to_table": "Date",
+      "to_column": "Date",
+      "cardinality": "many-to-one"
+    }
+  ]
+}

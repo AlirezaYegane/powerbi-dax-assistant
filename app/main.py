@@ -88,3 +88,17 @@ def generate_dax_prompt_context_endpoint(payload: PromptContextRequest) -> dict[
         candidate_dax=payload.candidate_dax,
     )
 
+
+
+from pydantic import BaseModel, Field
+
+
+class AskRequest(BaseModel):
+    question: str = Field(..., min_length=1)
+
+
+@app.post("/ask")
+def ask(request: AskRequest) -> dict:
+    from app.services.ask_pipeline import answer_question
+
+    return answer_question(request.question)

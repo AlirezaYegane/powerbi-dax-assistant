@@ -4,6 +4,7 @@ import json
 import os
 from typing import Any
 
+import altair as alt
 import httpx
 import pandas as pd
 import streamlit as st
@@ -147,6 +148,19 @@ def render_schema_sidebar(schema: dict[str, Any]) -> None:
             st.caption("No relationships returned by schema endpoint.")
 
 
+def format_number(value: Any) -> str:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return str(value)
+
+    if abs(number) >= 1_000_000:
+        return f"{number / 1_000_000:.2f}M"
+    if abs(number) >= 1_000:
+        return f"{number:,.0f}"
+    return f"{number:,.2f}"
+
+
 def render_auto_chart(df: pd.DataFrame) -> None:
     if df.empty or df.shape[1] < 2:
         return
@@ -158,14 +172,28 @@ def render_auto_chart(df: pd.DataFrame) -> None:
         return
 
     value_col = numeric_cols[0]
-
-    st.subheader("Auto Chart")
-    chart_df = df[[first_col, value_col]].dropna().head(20)
+    chart_df = df[[first_col, value_col]].dropna().head(20).copy()
 
     if chart_df.empty:
         return
 
-    st.bar_chart(chart_df.set_index(first_col))
+    st.subheader("Auto Chart")
+
+    chart = (
+        alt.Chart(chart_df)
+        .mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
+        .encode(
+            x=alt.X(f"{first_col}:N", sort=None, title=first_col),
+            y=alt.Y(f"{value_col}:Q", title=value_col),
+            tooltip=[
+                alt.Tooltip(f"{first_col}:N", title=first_col),
+                alt.Tooltip(f"{value_col}:Q", title=value_col, format=",.2f"),
+            ],
+        )
+        .properties(height=360)
+    )
+
+    st.altair_chart(chart, width="stretch")
 
 
 def render_downloads(df: pd.DataFrame, response: dict[str, Any]) -> None:
@@ -196,11 +224,20 @@ def main() -> None:
         layout="wide",
     )
 
-    st.title("📊 Power BI DAX Assistant")
-    st.caption(
-        "Ask business questions in natural language. The assistant generates validated DAX, "
-        "executes it against the real Power BI semantic model, and explains the result."
+    st.markdown(
+        """
+        <div style="padding: 1.25rem 1.5rem; border-radius: 1rem; background: linear-gradient(135deg, #eef4ff 0%, #f8fbff 100%); border: 1px solid #dbe7ff;">
+            <h1 style="margin-bottom: 0.25rem;">📊 Power BI DAX Assistant</h1>
+            <p style="font-size: 1.05rem; margin-bottom: 0;">
+                Ask business questions in natural language, generate schema-grounded DAX,
+                validate it, execute it against the real Power BI semantic model, and explain the answer.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
+
+    st.write("")
 
     api_base_url = get_api_base_url()
     st.sidebar.caption(f"API: `{api_base_url}`")
@@ -278,7 +315,7 @@ def main() -> None:
             df = result_to_dataframe(result if isinstance(result, dict) else {})
 
             st.subheader("Result")
-            st.dataframe(df, use_container_width=True)
+            st.dataframe(df, width="stretch")
 
             render_auto_chart(df)
             render_downloads(df, response)

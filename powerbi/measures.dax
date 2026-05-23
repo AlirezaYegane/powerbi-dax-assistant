@@ -1,0 +1,66 @@
+-- Phase 1 Core Measures
+-- Table names expected in Power BI:
+-- Sales, Date, Product, Customer, Store
+
+Total Sales =
+SUM ( Sales[SalesAmount] )
+
+Total Quantity =
+SUM ( Sales[Quantity] )
+
+Total Cost =
+SUM ( Sales[CostAmount] )
+
+Gross Margin =
+[Total Sales] - [Total Cost]
+
+Gross Margin % =
+DIVIDE ( [Gross Margin], [Total Sales] )
+
+Order Count =
+DISTINCTCOUNT ( Sales[OrderID] )
+
+Avg Order Value =
+DIVIDE ( [Total Sales], [Order Count] )
+
+Customer Count =
+DISTINCTCOUNT ( Sales[CustomerKey] )
+
+Product Count =
+DISTINCTCOUNT ( Sales[ProductKey] )
+
+Store Count =
+DISTINCTCOUNT ( Sales[StoreKey] )
+
+Sales LY =
+CALCULATE (
+    [Total Sales],
+    SAMEPERIODLASTYEAR ( 'Date'[Date] )
+)
+
+Sales YoY =
+[Total Sales] - [Sales LY]
+
+Sales YoY % =
+DIVIDE ( [Sales YoY], [Sales LY] )
+
+Sales YTD =
+TOTALYTD (
+    [Total Sales],
+    'Date'[Date]
+)
+
+Gross Margin YTD =
+TOTALYTD (
+    [Gross Margin],
+    'Date'[Date]
+)
+
+Sales per Customer =
+DIVIDE ( [Total Sales], [Customer Count] )
+
+Sales Contribution % =
+DIVIDE (
+    [Total Sales],
+    CALCULATE ( [Total Sales], ALL ( Product[Category] ) )
+)

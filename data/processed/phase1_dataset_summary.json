@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "seed": 42,
+  "tables": {
+    "Date": 1461,
+    "Product": 420,
+    "Customer": 18000,
+    "Store": 75,
+    "Sales": 100000
+  },
+  "date_range": {
+    "min": "2021-01-01",
+    "max": "2024-12-31"
+  },
+  "total_sales": 318411954.12,
+  "total_cost": 226389287.09,
+  "gross_margin": 92022667.03,
+  "files": {
+    "Date": "data\\processed\\Date.csv",
+    "Product": "data\\processed\\Product.csv",
+    "Customer": "data\\processed\\Customer.csv",
+    "Store": "data\\processed\\Store.csv",
+    "Sales": "data\\processed\\Sales.csv"
+  }
+}

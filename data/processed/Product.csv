@@ -1,0 +1,421 @@
+ProductKey,ProductName,Category,Subcategory,Brand,StandardCost,UnitPrice
+1,Northwind Laptops 0001,Computers,Laptops,Proseware,1297.25,1940.54
+2,AdventureWorks Desktops 0002,Computers,Desktops,Proseware,1007.57,1750.99
+3,AdventureWorks Monitors 0003,Computers,Monitors,Contoso,1454.97,1908.82
+4,Fabrikam Accessories 0004,Computers,Accessories,Proseware,740.94,1139.71
+5,AdventureWorks Digital Cameras 0005,Cameras,Digital Cameras,Northwind,1249.77,1618.57
+6,Proseware Camcorders 0006,Cameras,Camcorders,Contoso,411.04,587.42
+7,Contoso Lenses 0007,Cameras,Lenses,Litware,1493.98,2073.39
+8,Northwind Camera Accessories 0008,Cameras,Camera Accessories,Proseware,732.87,902.45
+9,Northwind Headphones 0009,Audio,Headphones,Northwind,1175.88,1951.5
+10,Litware Speakers 0010,Audio,Speakers,Litware,78.94,133.41
+11,Northwind Microphones 0011,Audio,Microphones,Fabrikam,1515.61,1868.29
+12,Litware Home Audio 0012,Audio,Home Audio,Fabrikam,637.45,941.89
+13,Fabrikam Televisions 0013,TV and Video,Televisions,Fabrikam,235.12,346.56
+14,Contoso Projectors 0014,TV and Video,Projectors,Litware,1124.16,1682.79
+15,Litware Streaming Devices 0015,TV and Video,Streaming Devices,Litware,1115.27,1758.16
+16,Proseware Cables 0016,TV and Video,Cables,Fabrikam,1320.23,2016.79
+17,Litware Smartphones 0017,Phones,Smartphones,Fabrikam,1007.48,1714.18
+18,Litware Phone Accessories 0018,Phones,Phone Accessories,AdventureWorks,32.96,43.22
+19,AdventureWorks Tablets 0019,Phones,Tablets,Northwind,1346.83,1770.28
+20,Fabrikam Wearables 0020,Phones,Wearables,Contoso,842.02,1432.63
+21,Proseware Kitchen 0021,Home Appliances,Kitchen,AdventureWorks,1137.21,1679.3
+22,AdventureWorks Laundry 0022,Home Appliances,Laundry,AdventureWorks,1383.86,1918.37
+23,AdventureWorks Vacuum 0023,Home Appliances,Vacuum,Contoso,890.61,1409.04
+24,Fabrikam Climate 0024,Home Appliances,Climate,Northwind,672.3,1105.88
+25,Litware Laptops 0025,Computers,Laptops,Contoso,1310.44,2137.17
+26,Northwind Desktops 0026,Computers,Desktops,AdventureWorks,453.97,721.43
+27,Proseware Monitors 0027,Computers,Monitors,AdventureWorks,1069.1,1403.65
+28,Fabrikam Accessories 0028,Computers,Accessories,Fabrikam,793.5,1030.81
+29,Litware Digital Cameras 0029,Cameras,Digital Cameras,Litware,46.64,81.21
+30,Proseware Camcorders 0030,Cameras,Camcorders,AdventureWorks,693.35,1168.15
+31,Northwind Lenses 0031,Cameras,Lenses,Northwind,296.66,401.97
+32,Litware Camera Accessories 0032,Cameras,Camera Accessories,AdventureWorks,611.22,968.03
+33,Northwind Headphones 0033,Audio,Headphones,Contoso,528.05,920.49
+34,Northwind Speakers 0034,Audio,Speakers,Litware,1913.29,2405.7
+35,Fabrikam Microphones 0035,Audio,Microphones,Litware,554.4,683.03
+36,Litware Home Audio 0036,Audio,Home Audio,Fabrikam,1207.92,1799.3
+37,Contoso Televisions 0037,TV and Video,Televisions,Northwind,209.19,263.57
+38,Litware Projectors 0038,TV and Video,Projectors,AdventureWorks,332.66,525.85
+39,Contoso Streaming Devices 0039,TV and Video,Streaming Devices,Litware,361.35,462.51
+40,Fabrikam Cables 0040,TV and Video,Cables,AdventureWorks,1203.78,1805.67
+41,AdventureWorks Smartphones 0041,Phones,Smartphones,Contoso,1066.89,1470.64
+42,Fabrikam Phone Accessories 0042,Phones,Phone Accessories,Northwind,591.61,1054.12
+43,Litware Tablets 0043,Phones,Tablets,Contoso,495.61,841.41
+44,Fabrikam Wearables 0044,Phones,Wearables,Proseware,881.82,1479.42
+45,AdventureWorks Kitchen 0045,Home Appliances,Kitchen,AdventureWorks,941.75,1463.13
+46,Northwind Laundry 0046,Home Appliances,Laundry,Northwind,65.87,81.44
+47,Fabrikam Vacuum 0047,Home Appliances,Vacuum,Northwind,1123.08,1962.27
+48,Contoso Climate 0048,Home Appliances,Climate,AdventureWorks,995.58,1239.5
+49,Proseware Laptops 0049,Computers,Laptops,Fabrikam,744.56,1196.89
+50,Fabrikam Desktops 0050,Computers,Desktops,Contoso,878.19,1313.66
+51,AdventureWorks Monitors 0051,Computers,Monitors,Contoso,1639.42,2070.07
+52,AdventureWorks Accessories 0052,Computers,Accessories,Litware,808.86,1396.24
+53,Litware Digital Cameras 0053,Cameras,Digital Cameras,Litware,524.96,721.05
+54,AdventureWorks Camcorders 0054,Cameras,Camcorders,Proseware,1116.14,1927.4
+55,Contoso Lenses 0055,Cameras,Lenses,AdventureWorks,333.14,594.78
+56,Northwind Camera Accessories 0056,Cameras,Camera Accessories,Litware,729.95,943.03
+57,AdventureWorks Headphones 0057,Audio,Headphones,Fabrikam,653.83,809.92
+58,Proseware Speakers 0058,Audio,Speakers,Proseware,804.7,1299.77
+59,Fabrikam Microphones 0059,Audio,Microphones,Northwind,243.07,432.4
+60,Contoso Home Audio 0060,Audio,Home Audio,Litware,1961.96,2481.13
+61,Contoso Televisions 0061,TV and Video,Televisions,AdventureWorks,1764.22,2229.71
+62,Northwind Projectors 0062,TV and Video,Projectors,AdventureWorks,612.01,806.92
+63,Litware Streaming Devices 0063,TV and Video,Streaming Devices,Litware,546.62,949.8
+64,Proseware Cables 0064,TV and Video,Cables,Fabrikam,541.65,674.59
+65,Proseware Smartphones 0065,Phones,Smartphones,Contoso,254.64,328.83
+66,Litware Phone Accessories 0066,Phones,Phone Accessories,Proseware,333.63,468.69
+67,Proseware Tablets 0067,Phones,Tablets,Litware,323.98,511.18
+68,Northwind Wearables 0068,Phones,Wearables,Contoso,1665.22,2430.27
+69,Fabrikam Kitchen 0069,Home Appliances,Kitchen,Contoso,36.41,59.49
+70,Fabrikam Laundry 0070,Home Appliances,Laundry,AdventureWorks,992.21,1702.21
+71,Northwind Vacuum 0071,Home Appliances,Vacuum,Fabrikam,1232.34,1743.3
+72,Contoso Climate 0072,Home Appliances,Climate,Litware,1497.62,2015.21
+73,AdventureWorks Laptops 0073,Computers,Laptops,Proseware,203.83,349.37
+74,Contoso Desktops 0074,Computers,Desktops,Northwind,636.94,1009.01
+75,AdventureWorks Monitors 0075,Computers,Monitors,Fabrikam,1345.83,1665.59
+76,AdventureWorks Accessories 0076,Computers,Accessories,AdventureWorks,1288.18,2313.9
+77,Litware Digital Cameras 0077,Cameras,Digital Cameras,Contoso,922.33,1594.09
+78,Contoso Camcorders 0078,Cameras,Camcorders,AdventureWorks,861.41,1062.31
+79,Northwind Lenses 0079,Cameras,Lenses,Northwind,1790.77,2334.23
+80,AdventureWorks Camera Accessories 0080,Cameras,Camera Accessories,Contoso,1091.48,1967.29
+81,Northwind Headphones 0081,Audio,Headphones,Fabrikam,1589.84,2077.84
+82,Proseware Speakers 0082,Audio,Speakers,Proseware,955.3,1338.65
+83,Contoso Microphones 0083,Audio,Microphones,Northwind,1003.79,1517.69
+84,Proseware Home Audio 0084,Audio,Home Audio,Proseware,783.42,1079.06
+85,Fabrikam Televisions 0085,TV and Video,Televisions,Fabrikam,708.46,1148.39
+86,Proseware Projectors 0086,TV and Video,Projectors,Contoso,1441.85,1871.39
+87,Northwind Streaming Devices 0087,TV and Video,Streaming Devices,Contoso,134.8,189.73
+88,Proseware Cables 0088,TV and Video,Cables,Contoso,1309.44,2066.04
+89,Contoso Smartphones 0089,Phones,Smartphones,Fabrikam,1370.41,2304.4
+90,AdventureWorks Phone Accessories 0090,Phones,Phone Accessories,Contoso,235.49,405.19
+91,Litware Tablets 0091,Phones,Tablets,Contoso,96.8,162.1
+92,Litware Wearables 0092,Phones,Wearables,Northwind,1091.94,1488.08
+93,Litware Kitchen 0093,Home Appliances,Kitchen,Proseware,557.23,812.03
+94,Northwind Laundry 0094,Home Appliances,Laundry,Fabrikam,1197.37,2131.55
+95,AdventureWorks Vacuum 0095,Home Appliances,Vacuum,AdventureWorks,377.16,610.94
+96,Contoso Climate 0096,Home Appliances,Climate,Northwind,594.42,1055.25
+97,Contoso Laptops 0097,Computers,Laptops,Proseware,762.98,1321.29
+98,Litware Desktops 0098,Computers,Desktops,Contoso,122.84,153.61
+99,Fabrikam Monitors 0099,Computers,Monitors,Proseware,1677.0,2112.85
+100,AdventureWorks Accessories 0100,Computers,Accessories,AdventureWorks,1528.53,2010.01
+101,Litware Digital Cameras 0101,Cameras,Digital Cameras,AdventureWorks,1145.11,1953.02
+102,Proseware Camcorders 0102,Cameras,Camcorders,Northwind,1014.21,1297.7
+103,Fabrikam Lenses 0103,Cameras,Lenses,Fabrikam,706.85,978.1
+104,Contoso Camera Accessories 0104,Cameras,Camera Accessories,Northwind,251.87,370.93
+105,AdventureWorks Headphones 0105,Audio,Headphones,Northwind,389.93,600.61
+106,Fabrikam Speakers 0106,Audio,Speakers,Litware,545.16,835.55
+107,Litware Microphones 0107,Audio,Microphones,Proseware,612.52,759.77
+108,Northwind Home Audio 0108,Audio,Home Audio,AdventureWorks,776.13,1215.25
+109,Fabrikam Televisions 0109,TV and Video,Televisions,Litware,1543.31,2125.19
+110,Contoso Projectors 0110,TV and Video,Projectors,Fabrikam,968.5,1343.49
+111,AdventureWorks Streaming Devices 0111,TV and Video,Streaming Devices,Litware,1114.89,1843.86
+112,Proseware Cables 0112,TV and Video,Cables,AdventureWorks,1262.28,2155.28
+113,AdventureWorks Smartphones 0113,Phones,Smartphones,Contoso,194.22,260.36
+114,Proseware Phone Accessories 0114,Phones,Phone Accessories,Proseware,1374.67,2341.45
+115,Northwind Tablets 0115,Phones,Tablets,Litware,1425.69,2007.19
+116,Contoso Wearables 0116,Phones,Wearables,Fabrikam,1605.14,1992.91
+117,AdventureWorks Kitchen 0117,Home Appliances,Kitchen,AdventureWorks,855.11,1485.44
+118,Contoso Laundry 0118,Home Appliances,Laundry,AdventureWorks,315.4,448.95
+119,Litware Vacuum 0119,Home Appliances,Vacuum,Litware,814.34,1178.31
+120,Fabrikam Climate 0120,Home Appliances,Climate,AdventureWorks,1367.9,2003.13
+121,Litware Laptops 0121,Computers,Laptops,Contoso,1356.71,2329.81
+122,Litware Desktops 0122,Computers,Desktops,Northwind,176.14,242.08
+123,Litware Monitors 0123,Computers,Monitors,Northwind,1419.65,1941.45
+124,AdventureWorks Accessories 0124,Computers,Accessories,Fabrikam,1699.57,2248.46
+125,Fabrikam Digital Cameras 0125,Cameras,Digital Cameras,Contoso,588.15,926.38
+126,AdventureWorks Camcorders 0126,Cameras,Camcorders,Northwind,313.69,390.76
+127,Fabrikam Lenses 0127,Cameras,Lenses,AdventureWorks,727.38,973.72
+128,AdventureWorks Camera Accessories 0128,Cameras,Camera Accessories,Northwind,1781.48,2341.95
+129,Contoso Headphones 0129,Audio,Headphones,Litware,780.87,956.49
+130,Fabrikam Speakers 0130,Audio,Speakers,Proseware,1384.67,2379.21
+131,Northwind Microphones 0131,Audio,Microphones,AdventureWorks,933.69,1601.76
+132,Contoso Home Audio 0132,Audio,Home Audio,Northwind,953.42,1723.09
+133,Proseware Televisions 0133,TV and Video,Televisions,Northwind,1302.23,2067.86
+134,AdventureWorks Projectors 0134,TV and Video,Projectors,Proseware,707.13,1119.73
+135,Northwind Streaming Devices 0135,TV and Video,Streaming Devices,Proseware,1135.77,1958.7
+136,Litware Cables 0136,TV and Video,Cables,Proseware,1379.28,2201.02
+137,Contoso Smartphones 0137,Phones,Smartphones,AdventureWorks,236.41,288.39
+138,Litware Phone Accessories 0138,Phones,Phone Accessories,Proseware,938.63,1634.06
+139,Northwind Tablets 0139,Phones,Tablets,Contoso,59.52,96.77
+140,Contoso Wearables 0140,Phones,Wearables,Proseware,1175.35,1947.5
+141,Contoso Kitchen 0141,Home Appliances,Kitchen,Contoso,923.2,1649.27
+142,Proseware Laundry 0142,Home Appliances,Laundry,Litware,109.08,152.85
+143,Fabrikam Vacuum 0143,Home Appliances,Vacuum,Contoso,479.62,615.42
+144,Contoso Climate 0144,Home Appliances,Climate,Litware,1606.92,2007.39
+145,Northwind Laptops 0145,Computers,Laptops,Contoso,1360.66,1752.85
+146,Litware Desktops 0146,Computers,Desktops,AdventureWorks,306.11,524.41
+147,Contoso Monitors 0147,Computers,Monitors,Proseware,1346.12,1869.34
+148,Contoso Accessories 0148,Computers,Accessories,Fabrikam,306.19,409.15
+149,AdventureWorks Digital Cameras 0149,Cameras,Digital Cameras,Proseware,515.56,695.13
+150,Contoso Camcorders 0150,Cameras,Camcorders,AdventureWorks,868.85,1538.57
+151,Northwind Lenses 0151,Cameras,Lenses,Litware,102.39,129.82
+152,Litware Camera Accessories 0152,Cameras,Camera Accessories,Fabrikam,260.65,453.49
+153,AdventureWorks Headphones 0153,Audio,Headphones,Litware,1651.22,2450.57
+154,Northwind Speakers 0154,Audio,Speakers,Contoso,1127.36,1600.11
+155,Northwind Microphones 0155,Audio,Microphones,AdventureWorks,1494.06,2366.41
+156,Northwind Home Audio 0156,Audio,Home Audio,Proseware,1274.3,1756.95
+157,Litware Televisions 0157,TV and Video,Televisions,Northwind,269.67,392.39
+158,Proseware Projectors 0158,TV and Video,Projectors,Contoso,697.79,1198.57
+159,AdventureWorks Streaming Devices 0159,TV and Video,Streaming Devices,Northwind,450.96,713.24
+160,Proseware Cables 0160,TV and Video,Cables,Northwind,1108.85,1537.19
+161,Proseware Smartphones 0161,Phones,Smartphones,AdventureWorks,631.12,1036.74
+162,Fabrikam Phone Accessories 0162,Phones,Phone Accessories,Northwind,453.21,809.68
+163,Contoso Tablets 0163,Phones,Tablets,AdventureWorks,732.16,1198.48
+164,AdventureWorks Wearables 0164,Phones,Wearables,AdventureWorks,1054.06,1425.29
+165,Fabrikam Kitchen 0165,Home Appliances,Kitchen,Litware,1041.87,1639.77
+166,AdventureWorks Laundry 0166,Home Appliances,Laundry,AdventureWorks,922.5,1384.13
+167,Litware Vacuum 0167,Home Appliances,Vacuum,Litware,631.73,917.63
+168,Proseware Climate 0168,Home Appliances,Climate,AdventureWorks,1772.16,2218.85
+169,Fabrikam Laptops 0169,Computers,Laptops,Fabrikam,1005.47,1312.68
+170,Contoso Desktops 0170,Computers,Desktops,Contoso,1433.48,2097.52
+171,Litware Monitors 0171,Computers,Monitors,Contoso,158.07,203.35
+172,Northwind Accessories 0172,Computers,Accessories,Fabrikam,460.64,719.51
+173,Proseware Digital Cameras 0173,Cameras,Digital Cameras,Contoso,601.84,801.89
+174,Northwind Camcorders 0174,Cameras,Camcorders,Northwind,1618.99,2072.25
+175,Litware Lenses 0175,Cameras,Lenses,Contoso,288.59,405.19
+176,Contoso Camera Accessories 0176,Cameras,Camera Accessories,Proseware,750.69,928.18
+177,Litware Headphones 0177,Audio,Headphones,Litware,1227.32,1935.96
+178,Proseware Speakers 0178,Audio,Speakers,AdventureWorks,1159.43,1770.88
+179,Litware Microphones 0179,Audio,Microphones,AdventureWorks,31.26,51.55
+180,Northwind Home Audio 0180,Audio,Home Audio,Proseware,255.93,430.28
+181,Fabrikam Televisions 0181,TV and Video,Televisions,Proseware,1731.45,2473.1
+182,AdventureWorks Projectors 0182,TV and Video,Projectors,Northwind,1456.49,2476.05
+183,Proseware Streaming Devices 0183,TV and Video,Streaming Devices,Litware,569.68,996.62
+184,Proseware Cables 0184,TV and Video,Cables,Contoso,743.44,1098.6
+185,Proseware Smartphones 0185,Phones,Smartphones,Contoso,375.83,472.79
+186,Fabrikam Phone Accessories 0186,Phones,Phone Accessories,Northwind,378.14,601.31
+187,Contoso Tablets 0187,Phones,Tablets,Contoso,1008.69,1476.45
+188,Proseware Wearables 0188,Phones,Wearables,AdventureWorks,488.5,628.08
+189,Litware Kitchen 0189,Home Appliances,Kitchen,Litware,1192.66,1631.64
+190,Litware Laundry 0190,Home Appliances,Laundry,AdventureWorks,109.56,168.82
+191,Fabrikam Vacuum 0191,Home Appliances,Vacuum,Northwind,671.17,862.68
+192,Northwind Climate 0192,Home Appliances,Climate,AdventureWorks,1503.42,1927.35
+193,Contoso Laptops 0193,Computers,Laptops,Proseware,1612.7,2276.14
+194,Proseware Desktops 0194,Computers,Desktops,AdventureWorks,594.28,867.96
+195,Proseware Monitors 0195,Computers,Monitors,Proseware,187.3,284.82
+196,Contoso Accessories 0196,Computers,Accessories,Northwind,948.5,1586.31
+197,AdventureWorks Digital Cameras 0197,Cameras,Digital Cameras,Proseware,277.92,499.22
+198,Contoso Camcorders 0198,Cameras,Camcorders,AdventureWorks,718.06,1134.31
+199,Fabrikam Lenses 0199,Cameras,Lenses,Litware,26.94,43.1
+200,Litware Camera Accessories 0200,Cameras,Camera Accessories,AdventureWorks,1298.91,1593.58
+201,AdventureWorks Headphones 0201,Audio,Headphones,Proseware,911.86,1206.83
+202,AdventureWorks Speakers 0202,Audio,Speakers,Litware,1465.19,1808.72
+203,AdventureWorks Microphones 0203,Audio,Microphones,Litware,1260.55,2170.33
+204,Proseware Home Audio 0204,Audio,Home Audio,AdventureWorks,779.22,1114.22
+205,Contoso Televisions 0205,TV and Video,Televisions,Fabrikam,1978.64,2425.29
+206,AdventureWorks Projectors 0206,TV and Video,Projectors,Northwind,1385.37,1841.04
+207,AdventureWorks Streaming Devices 0207,TV and Video,Streaming Devices,Litware,186.03,331.58
+208,Proseware Cables 0208,TV and Video,Cables,Northwind,1009.52,1237.01
+209,Contoso Smartphones 0209,Phones,Smartphones,Litware,1616.68,2445.34
+210,AdventureWorks Phone Accessories 0210,Phones,Phone Accessories,Litware,164.44,234.93
+211,Fabrikam Tablets 0211,Phones,Tablets,Contoso,1786.35,2313.64
+212,Northwind Wearables 0212,Phones,Wearables,Contoso,533.55,947.44
+213,AdventureWorks Kitchen 0213,Home Appliances,Kitchen,Litware,1259.7,1696.38
+214,Northwind Laundry 0214,Home Appliances,Laundry,Litware,1624.49,2167.0
+215,Contoso Vacuum 0215,Home Appliances,Vacuum,AdventureWorks,89.66,146.19
+216,Proseware Climate 0216,Home Appliances,Climate,AdventureWorks,1184.48,2148.86
+217,Litware Laptops 0217,Computers,Laptops,Northwind,949.31,1701.29
+218,Fabrikam Desktops 0218,Computers,Desktops,Fabrikam,1639.43,2241.7
+219,Litware Monitors 0219,Computers,Monitors,Proseware,1375.28,2135.63
+220,Northwind Accessories 0220,Computers,Accessories,Northwind,542.6,764.89
+221,Proseware Digital Cameras 0221,Cameras,Digital Cameras,Fabrikam,556.66,705.19
+222,Northwind Camcorders 0222,Cameras,Camcorders,Litware,150.89,234.91
+223,AdventureWorks Lenses 0223,Cameras,Lenses,Fabrikam,1658.5,2023.39
+224,Contoso Camera Accessories 0224,Cameras,Camera Accessories,AdventureWorks,607.28,1034.66
+225,Litware Headphones 0225,Audio,Headphones,AdventureWorks,1843.67,2494.01
+226,Fabrikam Speakers 0226,Audio,Speakers,Northwind,794.03,996.11
+227,Contoso Microphones 0227,Audio,Microphones,Contoso,231.93,357.56
+228,Fabrikam Home Audio 0228,Audio,Home Audio,Northwind,291.2,524.9
+229,Northwind Televisions 0229,TV and Video,Televisions,Northwind,1025.4,1595.49
+230,AdventureWorks Projectors 0230,TV and Video,Projectors,AdventureWorks,1806.55,2399.04
+231,Northwind Streaming Devices 0231,TV and Video,Streaming Devices,Fabrikam,577.69,729.24
+232,Fabrikam Cables 0232,TV and Video,Cables,AdventureWorks,660.4,830.22
+233,AdventureWorks Smartphones 0233,Phones,Smartphones,AdventureWorks,1321.26,1862.24
+234,Fabrikam Phone Accessories 0234,Phones,Phone Accessories,Fabrikam,471.2,765.97
+235,Contoso Tablets 0235,Phones,Tablets,Fabrikam,322.06,409.72
+236,AdventureWorks Wearables 0236,Phones,Wearables,Litware,1080.58,1414.69
+237,Proseware Kitchen 0237,Home Appliances,Kitchen,Proseware,753.24,1110.01
+238,Litware Laundry 0238,Home Appliances,Laundry,Proseware,1304.78,1694.63
+239,Fabrikam Vacuum 0239,Home Appliances,Vacuum,AdventureWorks,1184.57,1974.28
+240,Fabrikam Climate 0240,Home Appliances,Climate,Proseware,201.32,277.19
+241,Contoso Laptops 0241,Computers,Laptops,Contoso,862.98,1294.01
+242,Fabrikam Desktops 0242,Computers,Desktops,Contoso,1387.0,2400.44
+243,Proseware Monitors 0243,Computers,Monitors,Northwind,359.93,634.01
+244,Contoso Accessories 0244,Computers,Accessories,Contoso,826.18,1302.32
+245,Litware Digital Cameras 0245,Cameras,Digital Cameras,Contoso,196.94,301.21
+246,Proseware Camcorders 0246,Cameras,Camcorders,Fabrikam,1062.15,1753.02
+247,Contoso Lenses 0247,Cameras,Lenses,Contoso,662.79,1000.46
+248,Contoso Camera Accessories 0248,Cameras,Camera Accessories,Contoso,236.74,302.37
+249,Contoso Headphones 0249,Audio,Headphones,Fabrikam,875.02,1282.71
+250,Northwind Speakers 0250,Audio,Speakers,Proseware,831.15,1092.53
+251,AdventureWorks Microphones 0251,Audio,Microphones,Fabrikam,426.43,669.36
+252,Northwind Home Audio 0252,Audio,Home Audio,Fabrikam,890.68,1212.66
+253,Northwind Televisions 0253,TV and Video,Televisions,Contoso,675.87,843.57
+254,Fabrikam Projectors 0254,TV and Video,Projectors,Contoso,864.87,1165.4
+255,Contoso Streaming Devices 0255,TV and Video,Streaming Devices,Proseware,83.55,142.25
+256,Litware Cables 0256,TV and Video,Cables,Contoso,28.79,47.92
+257,Northwind Smartphones 0257,Phones,Smartphones,Fabrikam,214.38,298.81
+258,Litware Phone Accessories 0258,Phones,Phone Accessories,Proseware,1017.07,1433.8
+259,AdventureWorks Tablets 0259,Phones,Tablets,AdventureWorks,28.67,36.73
+260,Proseware Wearables 0260,Phones,Wearables,Proseware,324.56,427.79
+261,AdventureWorks Kitchen 0261,Home Appliances,Kitchen,Northwind,522.18,654.3
+262,Contoso Laundry 0262,Home Appliances,Laundry,Northwind,1238.86,1518.48
+263,AdventureWorks Vacuum 0263,Home Appliances,Vacuum,Litware,1295.83,2037.57
+264,AdventureWorks Climate 0264,Home Appliances,Climate,Northwind,919.81,1511.82
+265,Proseware Laptops 0265,Computers,Laptops,Contoso,463.24,811.15
+266,Litware Desktops 0266,Computers,Desktops,Contoso,489.93,882.53
+267,Fabrikam Monitors 0267,Computers,Monitors,Litware,1348.83,1819.83
+268,Contoso Accessories 0268,Computers,Accessories,AdventureWorks,640.11,809.95
+269,Litware Digital Cameras 0269,Cameras,Digital Cameras,Litware,198.38,336.92
+270,Contoso Camcorders 0270,Cameras,Camcorders,Proseware,311.22,453.04
+271,AdventureWorks Lenses 0271,Cameras,Lenses,Proseware,19.36,34.92
+272,AdventureWorks Camera Accessories 0272,Cameras,Camera Accessories,Proseware,860.03,1471.98
+273,Contoso Headphones 0273,Audio,Headphones,AdventureWorks,1531.24,2203.94
+274,Northwind Speakers 0274,Audio,Speakers,AdventureWorks,395.19,701.14
+275,Proseware Microphones 0275,Audio,Microphones,Proseware,550.18,754.52
+276,Contoso Home Audio 0276,Audio,Home Audio,Fabrikam,49.72,69.95
+277,AdventureWorks Televisions 0277,TV and Video,Televisions,AdventureWorks,1353.18,2187.87
+278,Litware Projectors 0278,TV and Video,Projectors,Litware,916.48,1395.01
+279,Fabrikam Streaming Devices 0279,TV and Video,Streaming Devices,Litware,1280.49,1821.28
+280,Proseware Cables 0280,TV and Video,Cables,AdventureWorks,1630.79,2458.96
+281,Northwind Smartphones 0281,Phones,Smartphones,AdventureWorks,42.73,55.86
+282,Litware Phone Accessories 0282,Phones,Phone Accessories,Proseware,595.37,1034.7
+283,Northwind Tablets 0283,Phones,Tablets,Contoso,736.24,1002.64
+284,Litware Wearables 0284,Phones,Wearables,Fabrikam,1438.52,2404.84
+285,Fabrikam Kitchen 0285,Home Appliances,Kitchen,Fabrikam,1713.04,2150.98
+286,AdventureWorks Laundry 0286,Home Appliances,Laundry,Proseware,888.49,1187.76
+287,Contoso Vacuum 0287,Home Appliances,Vacuum,Litware,664.19,963.16
+288,Proseware Climate 0288,Home Appliances,Climate,AdventureWorks,1396.83,1834.56
+289,Litware Laptops 0289,Computers,Laptops,Proseware,225.46,283.92
+290,Contoso Desktops 0290,Computers,Desktops,Fabrikam,1154.09,2000.29
+291,Fabrikam Monitors 0291,Computers,Monitors,Proseware,1037.63,1865.41
+292,Proseware Accessories 0292,Computers,Accessories,Proseware,713.28,958.43
+293,Northwind Digital Cameras 0293,Cameras,Digital Cameras,AdventureWorks,637.25,1001.71
+294,Contoso Camcorders 0294,Cameras,Camcorders,AdventureWorks,966.23,1462.95
+295,Contoso Lenses 0295,Cameras,Lenses,Fabrikam,1582.5,2340.07
+296,Litware Camera Accessories 0296,Cameras,Camera Accessories,Contoso,629.22,958.58
+297,Contoso Headphones 0297,Audio,Headphones,Northwind,314.59,428.11
+298,Fabrikam Speakers 0298,Audio,Speakers,Contoso,1470.69,2388.37
+299,Northwind Microphones 0299,Audio,Microphones,Fabrikam,1489.03,1889.92
+300,Northwind Home Audio 0300,Audio,Home Audio,AdventureWorks,315.18,525.17
+301,Contoso Televisions 0301,TV and Video,Televisions,Contoso,734.34,1184.33
+302,Fabrikam Projectors 0302,TV and Video,Projectors,AdventureWorks,984.33,1216.69
+303,Fabrikam Streaming Devices 0303,TV and Video,Streaming Devices,Fabrikam,725.66,1251.38
+304,Fabrikam Cables 0304,TV and Video,Cables,Proseware,570.83,754.57
+305,AdventureWorks Smartphones 0305,Phones,Smartphones,Proseware,1840.98,2256.56
+306,Northwind Phone Accessories 0306,Phones,Phone Accessories,Contoso,1357.24,2383.67
+307,Northwind Tablets 0307,Phones,Tablets,Contoso,544.43,778.55
+308,Northwind Wearables 0308,Phones,Wearables,AdventureWorks,1517.85,2118.35
+309,Northwind Kitchen 0309,Home Appliances,Kitchen,Contoso,268.47,434.15
+310,AdventureWorks Laundry 0310,Home Appliances,Laundry,Litware,1509.99,2133.53
+311,Proseware Vacuum 0311,Home Appliances,Vacuum,Northwind,492.67,757.68
+312,Contoso Climate 0312,Home Appliances,Climate,Fabrikam,1445.8,1906.04
+313,Fabrikam Laptops 0313,Computers,Laptops,Proseware,1372.15,2355.31
+314,Fabrikam Desktops 0314,Computers,Desktops,Proseware,169.95,273.48
+315,Contoso Monitors 0315,Computers,Monitors,Northwind,310.48,469.24
+316,Contoso Accessories 0316,Computers,Accessories,Proseware,468.81,632.02
+317,AdventureWorks Digital Cameras 0317,Cameras,Digital Cameras,AdventureWorks,1404.87,2189.57
+318,Fabrikam Camcorders 0318,Cameras,Camcorders,Contoso,394.18,639.81
+319,Contoso Lenses 0319,Cameras,Lenses,Litware,1857.15,2351.55
+320,Northwind Camera Accessories 0320,Cameras,Camera Accessories,AdventureWorks,891.44,1306.21
+321,Northwind Headphones 0321,Audio,Headphones,Contoso,902.9,1353.01
+322,Contoso Speakers 0322,Audio,Speakers,Northwind,271.2,336.02
+323,Northwind Microphones 0323,Audio,Microphones,AdventureWorks,1416.6,2384.18
+324,Proseware Home Audio 0324,Audio,Home Audio,Contoso,333.36,539.1
+325,Contoso Televisions 0325,TV and Video,Televisions,Fabrikam,254.74,319.41
+326,Proseware Projectors 0326,TV and Video,Projectors,Northwind,1033.68,1530.12
+327,Proseware Streaming Devices 0327,TV and Video,Streaming Devices,Proseware,805.59,1341.42
+328,Northwind Cables 0328,TV and Video,Cables,Northwind,1538.22,2050.31
+329,Litware Smartphones 0329,Phones,Smartphones,Northwind,322.12,403.37
+330,Contoso Phone Accessories 0330,Phones,Phone Accessories,Litware,95.73,149.01
+331,AdventureWorks Tablets 0331,Phones,Tablets,Litware,1178.92,1566.2
+332,AdventureWorks Wearables 0332,Phones,Wearables,Northwind,439.35,549.59
+333,AdventureWorks Kitchen 0333,Home Appliances,Kitchen,Proseware,884.61,1606.56
+334,Northwind Laundry 0334,Home Appliances,Laundry,Northwind,408.19,720.22
+335,Litware Vacuum 0335,Home Appliances,Vacuum,AdventureWorks,203.55,344.35
+336,AdventureWorks Climate 0336,Home Appliances,Climate,Fabrikam,796.9,997.5
+337,Fabrikam Laptops 0337,Computers,Laptops,AdventureWorks,1229.13,1822.3
+338,AdventureWorks Desktops 0338,Computers,Desktops,Proseware,1022.74,1509.25
+339,Contoso Monitors 0339,Computers,Monitors,Litware,522.06,873.22
+340,Proseware Accessories 0340,Computers,Accessories,Northwind,1188.41,2118.87
+341,Fabrikam Digital Cameras 0341,Cameras,Digital Cameras,Proseware,1680.79,2233.91
+342,Fabrikam Camcorders 0342,Cameras,Camcorders,Fabrikam,975.97,1340.25
+343,Litware Lenses 0343,Cameras,Lenses,Litware,1538.02,2370.15
+344,Contoso Camera Accessories 0344,Cameras,Camera Accessories,Litware,717.67,1022.77
+345,Fabrikam Headphones 0345,Audio,Headphones,Northwind,1021.16,1284.61
+346,Litware Speakers 0346,Audio,Speakers,Northwind,1044.93,1626.5
+347,Litware Microphones 0347,Audio,Microphones,Contoso,650.61,1114.12
+348,Litware Home Audio 0348,Audio,Home Audio,AdventureWorks,1219.19,1677.04
+349,Litware Televisions 0349,TV and Video,Televisions,Fabrikam,47.17,73.92
+350,Litware Projectors 0350,TV and Video,Projectors,Fabrikam,1526.35,1950.92
+351,Proseware Streaming Devices 0351,TV and Video,Streaming Devices,Fabrikam,981.47,1677.93
+352,Fabrikam Cables 0352,TV and Video,Cables,Litware,230.68,368.17
+353,Proseware Smartphones 0353,Phones,Smartphones,AdventureWorks,1377.5,2278.06
+354,AdventureWorks Phone Accessories 0354,Phones,Phone Accessories,AdventureWorks,1421.59,1760.94
+355,Contoso Tablets 0355,Phones,Tablets,Fabrikam,471.86,656.39
+356,Northwind Wearables 0356,Phones,Wearables,Litware,1605.91,2440.92
+357,Litware Kitchen 0357,Home Appliances,Kitchen,Proseware,54.28,82.49
+358,Fabrikam Laundry 0358,Home Appliances,Laundry,Proseware,1028.45,1535.31
+359,Proseware Vacuum 0359,Home Appliances,Vacuum,AdventureWorks,1362.29,2138.61
+360,Litware Climate 0360,Home Appliances,Climate,Northwind,891.73,1237.32
+361,Proseware Laptops 0361,Computers,Laptops,Proseware,501.27,629.41
+362,Contoso Desktops 0362,Computers,Desktops,Litware,1719.59,2112.22
+363,Contoso Monitors 0363,Computers,Monitors,Northwind,1449.48,1917.55
+364,AdventureWorks Accessories 0364,Computers,Accessories,AdventureWorks,709.99,1154.72
+365,Northwind Digital Cameras 0365,Cameras,Digital Cameras,AdventureWorks,459.17,741.07
+366,AdventureWorks Camcorders 0366,Cameras,Camcorders,Litware,633.28,1039.71
+367,Northwind Lenses 0367,Cameras,Lenses,Contoso,1282.77,2154.91
+368,Contoso Camera Accessories 0368,Cameras,Camera Accessories,Proseware,655.83,856.92
+369,AdventureWorks Headphones 0369,Audio,Headphones,Contoso,278.86,367.36
+370,Fabrikam Speakers 0370,Audio,Speakers,Fabrikam,811.76,990.4
+371,Northwind Microphones 0371,Audio,Microphones,AdventureWorks,269.69,406.06
+372,AdventureWorks Home Audio 0372,Audio,Home Audio,Contoso,1901.74,2333.93
+373,Fabrikam Televisions 0373,TV and Video,Televisions,Fabrikam,279.86,366.54
+374,Northwind Projectors 0374,TV and Video,Projectors,Contoso,1615.03,2215.0
+375,Contoso Streaming Devices 0375,TV and Video,Streaming Devices,Northwind,1246.33,2085.51
+376,Fabrikam Cables 0376,TV and Video,Cables,Litware,953.57,1391.66
+377,Contoso Smartphones 0377,Phones,Smartphones,Proseware,1341.6,1640.4
+378,Litware Phone Accessories 0378,Phones,Phone Accessories,Litware,750.28,1303.24
+379,Fabrikam Tablets 0379,Phones,Tablets,Northwind,1553.14,2442.24
+380,Northwind Wearables 0380,Phones,Wearables,Litware,606.92,1076.32
+381,Litware Kitchen 0381,Home Appliances,Kitchen,Litware,685.98,899.51
+382,Northwind Laundry 0382,Home Appliances,Laundry,Fabrikam,1363.12,2057.55
+383,Fabrikam Vacuum 0383,Home Appliances,Vacuum,Northwind,1439.51,1878.33
+384,AdventureWorks Climate 0384,Home Appliances,Climate,Proseware,1316.24,2235.25
+385,Fabrikam Laptops 0385,Computers,Laptops,AdventureWorks,155.45,262.84
+386,Fabrikam Desktops 0386,Computers,Desktops,Contoso,108.4,192.11
+387,Contoso Monitors 0387,Computers,Monitors,Contoso,838.77,1104.88
+388,Northwind Accessories 0388,Computers,Accessories,Fabrikam,1265.97,1639.34
+389,Fabrikam Digital Cameras 0389,Cameras,Digital Cameras,Litware,303.96,388.49
+390,Contoso Camcorders 0390,Cameras,Camcorders,Contoso,1047.95,1358.88
+391,AdventureWorks Lenses 0391,Cameras,Lenses,Fabrikam,750.21,1001.34
+392,AdventureWorks Camera Accessories 0392,Cameras,Camera Accessories,Litware,1294.73,1887.01
+393,Northwind Headphones 0393,Audio,Headphones,Fabrikam,763.02,1175.08
+394,Proseware Speakers 0394,Audio,Speakers,Contoso,407.12,540.74
+395,Contoso Microphones 0395,Audio,Microphones,Fabrikam,142.11,237.81
+396,Litware Home Audio 0396,Audio,Home Audio,Proseware,1356.09,2062.19
+397,Fabrikam Televisions 0397,TV and Video,Televisions,Northwind,264.86,364.6
+398,Proseware Projectors 0398,TV and Video,Projectors,Proseware,784.29,997.47
+399,AdventureWorks Streaming Devices 0399,TV and Video,Streaming Devices,Fabrikam,1315.39,2185.33
+400,Fabrikam Cables 0400,TV and Video,Cables,Litware,1035.52,1648.78
+401,Northwind Smartphones 0401,Phones,Smartphones,Litware,997.03,1426.89
+402,AdventureWorks Phone Accessories 0402,Phones,Phone Accessories,Contoso,993.76,1783.57
+403,AdventureWorks Tablets 0403,Phones,Tablets,Fabrikam,1031.35,1513.86
+404,Contoso Wearables 0404,Phones,Wearables,Litware,800.8,1061.17
+405,Litware Kitchen 0405,Home Appliances,Kitchen,Fabrikam,924.84,1414.03
+406,Northwind Laundry 0406,Home Appliances,Laundry,AdventureWorks,836.11,1316.75
+407,Northwind Vacuum 0407,Home Appliances,Vacuum,Contoso,965.17,1699.71
+408,Litware Climate 0408,Home Appliances,Climate,AdventureWorks,435.64,550.39
+409,Contoso Laptops 0409,Computers,Laptops,Northwind,356.14,450.6
+410,Northwind Desktops 0410,Computers,Desktops,Contoso,965.79,1203.33
+411,Northwind Monitors 0411,Computers,Monitors,Fabrikam,394.85,557.57
+412,Proseware Accessories 0412,Computers,Accessories,Contoso,1037.42,1706.83
+413,AdventureWorks Digital Cameras 0413,Cameras,Digital Cameras,Fabrikam,356.83,537.29
+414,Fabrikam Camcorders 0414,Cameras,Camcorders,Fabrikam,280.34,358.36
+415,AdventureWorks Lenses 0415,Cameras,Lenses,Northwind,518.53,917.88
+416,Northwind Camera Accessories 0416,Cameras,Camera Accessories,Fabrikam,486.37,680.4
+417,Litware Headphones 0417,Audio,Headphones,Contoso,1781.21,2223.7
+418,Northwind Speakers 0418,Audio,Speakers,AdventureWorks,169.01,290.82
+419,Proseware Microphones 0419,Audio,Microphones,Litware,255.01,326.87
+420,Contoso Home Audio 0420,Audio,Home Audio,Proseware,1421.46,2054.03

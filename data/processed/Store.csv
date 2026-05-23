@@ -1,0 +1,76 @@
+StoreKey,StoreName,StoreType,Country,State,City,Region
+1,Auckland Store 001,Retail,New Zealand,Auckland,Auckland,ANZ
+2,Brisbane Store 002,Retail,Australia,QLD,Brisbane,ANZ
+3,Melbourne Store 003,Retail,Australia,VIC,Melbourne,ANZ
+4,Christchurch Store 004,Retail,New Zealand,Canterbury,Christchurch,ANZ
+5,Adelaide Store 005,Outlet,Australia,SA,Adelaide,ANZ
+6,Adelaide Store 006,Outlet,Australia,SA,Adelaide,ANZ
+7,Newcastle Store 007,Online,Australia,NSW,Newcastle,ANZ
+8,Auckland Store 008,Retail,New Zealand,Auckland,Auckland,ANZ
+9,Geelong Store 009,Flagship,Australia,VIC,Geelong,ANZ
+10,Brisbane Store 010,Online,Australia,QLD,Brisbane,ANZ
+11,Wellington Store 011,Retail,New Zealand,Wellington,Wellington,ANZ
+12,Brisbane Store 012,Online,Australia,QLD,Brisbane,ANZ
+13,Geelong Store 013,Retail,Australia,VIC,Geelong,ANZ
+14,Wellington Store 014,Online,New Zealand,Wellington,Wellington,ANZ
+15,Brisbane Store 015,Retail,Australia,QLD,Brisbane,ANZ
+16,Adelaide Store 016,Online,Australia,SA,Adelaide,ANZ
+17,Wellington Store 017,Retail,New Zealand,Wellington,Wellington,ANZ
+18,Christchurch Store 018,Retail,New Zealand,Canterbury,Christchurch,ANZ
+19,Newcastle Store 019,Online,Australia,NSW,Newcastle,ANZ
+20,Adelaide Store 020,Retail,Australia,SA,Adelaide,ANZ
+21,Wollongong Store 021,Outlet,Australia,NSW,Wollongong,ANZ
+22,Melbourne Store 022,Outlet,Australia,VIC,Melbourne,ANZ
+23,Melbourne Store 023,Online,Australia,VIC,Melbourne,ANZ
+24,Auckland Store 024,Retail,New Zealand,Auckland,Auckland,ANZ
+25,Gold Coast Store 025,Retail,Australia,QLD,Gold Coast,ANZ
+26,Christchurch Store 026,Retail,New Zealand,Canterbury,Christchurch,ANZ
+27,Brisbane Store 027,Online,Australia,QLD,Brisbane,ANZ
+28,Wollongong Store 028,Online,Australia,NSW,Wollongong,ANZ
+29,Perth Store 029,Retail,Australia,WA,Perth,ANZ
+30,Wollongong Store 030,Retail,Australia,NSW,Wollongong,ANZ
+31,Sydney Store 031,Retail,Australia,NSW,Sydney,ANZ
+32,Gold Coast Store 032,Outlet,Australia,QLD,Gold Coast,ANZ
+33,Adelaide Store 033,Retail,Australia,SA,Adelaide,ANZ
+34,Auckland Store 034,Retail,New Zealand,Auckland,Auckland,ANZ
+35,Christchurch Store 035,Online,New Zealand,Canterbury,Christchurch,ANZ
+36,Wellington Store 036,Retail,New Zealand,Wellington,Wellington,ANZ
+37,Gold Coast Store 037,Retail,Australia,QLD,Gold Coast,ANZ
+38,Perth Store 038,Retail,Australia,WA,Perth,ANZ
+39,Christchurch Store 039,Retail,New Zealand,Canterbury,Christchurch,ANZ
+40,Sydney Store 040,Flagship,Australia,NSW,Sydney,ANZ
+41,Christchurch Store 041,Retail,New Zealand,Canterbury,Christchurch,ANZ
+42,Christchurch Store 042,Flagship,New Zealand,Canterbury,Christchurch,ANZ
+43,Wellington Store 043,Online,New Zealand,Wellington,Wellington,ANZ
+44,Auckland Store 044,Retail,New Zealand,Auckland,Auckland,ANZ
+45,Melbourne Store 045,Retail,Australia,VIC,Melbourne,ANZ
+46,Christchurch Store 046,Outlet,New Zealand,Canterbury,Christchurch,ANZ
+47,Auckland Store 047,Online,New Zealand,Auckland,Auckland,ANZ
+48,Adelaide Store 048,Online,Australia,SA,Adelaide,ANZ
+49,Adelaide Store 049,Retail,Australia,SA,Adelaide,ANZ
+50,Adelaide Store 050,Retail,Australia,SA,Adelaide,ANZ
+51,Adelaide Store 051,Online,Australia,SA,Adelaide,ANZ
+52,Melbourne Store 052,Retail,Australia,VIC,Melbourne,ANZ
+53,Adelaide Store 053,Retail,Australia,SA,Adelaide,ANZ
+54,Brisbane Store 054,Flagship,Australia,QLD,Brisbane,ANZ
+55,Auckland Store 055,Online,New Zealand,Auckland,Auckland,ANZ
+56,Christchurch Store 056,Online,New Zealand,Canterbury,Christchurch,ANZ
+57,Gold Coast Store 057,Retail,Australia,QLD,Gold Coast,ANZ
+58,Newcastle Store 058,Retail,Australia,NSW,Newcastle,ANZ
+59,Gold Coast Store 059,Retail,Australia,QLD,Gold Coast,ANZ
+60,Newcastle Store 060,Retail,Australia,NSW,Newcastle,ANZ
+61,Gold Coast Store 061,Retail,Australia,QLD,Gold Coast,ANZ
+62,Brisbane Store 062,Online,Australia,QLD,Brisbane,ANZ
+63,Adelaide Store 063,Online,Australia,SA,Adelaide,ANZ
+64,Wellington Store 064,Retail,New Zealand,Wellington,Wellington,ANZ
+65,Sydney Store 065,Flagship,Australia,NSW,Sydney,ANZ
+66,Christchurch Store 066,Retail,New Zealand,Canterbury,Christchurch,ANZ
+67,Wellington Store 067,Retail,New Zealand,Wellington,Wellington,ANZ
+68,Perth Store 068,Online,Australia,WA,Perth,ANZ
+69,Newcastle Store 069,Retail,Australia,NSW,Newcastle,ANZ
+70,Brisbane Store 070,Flagship,Australia,QLD,Brisbane,ANZ
+71,Melbourne Store 071,Retail,Australia,VIC,Melbourne,ANZ
+72,Sydney Store 072,Outlet,Australia,NSW,Sydney,ANZ
+73,Perth Store 073,Retail,Australia,WA,Perth,ANZ
+74,Sydney Store 074,Retail,Australia,NSW,Sydney,ANZ
+75,Gold Coast Store 075,Retail,Australia,QLD,Gold Coast,ANZ

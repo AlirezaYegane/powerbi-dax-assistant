@@ -1,0 +1,24 @@
+{
+  "sales_rows": 100000,
+  "date_rows": 1461,
+  "product_rows": 420,
+  "customer_rows": 18000,
+  "store_rows": 75,
+  "total_sales": 318411954.12,
+  "total_cost": 226389287.09,
+  "gross_margin": 92022667.03,
+  "min_order_date": "2021-01-01",
+  "max_order_date": "2024-12-31",
+  "categories": [
+    "Audio",
+    "Cameras",
+    "Computers",
+    "Home Appliances",
+    "Phones",
+    "TV and Video"
+  ],
+  "regions": [
+    "ANZ"
+  ],
+  "status": "passed"
+}

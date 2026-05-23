@@ -13,11 +13,15 @@ class ValidateDaxRequest(BaseModel):
     dax: str = Field(..., min_length=1)
 
 
+from app.routers.phase8 import router as phase8_router
 app = FastAPI(
     title="Power BI DAX Assistant API",
     version="0.3.0",
     description="Backend API for schema-grounded natural language to DAX assistant.",
 )
+
+app.include_router(phase8_router)
+
 
 
 @app.get("/health")

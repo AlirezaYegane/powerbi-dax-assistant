@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "terms": {
+    "sales": {
+      "maps_to": "[Total Sales]",
+      "type": "measure",
+      "description": "Total sales amount."
+    },
+    "revenue": {
+      "maps_to": "[Total Sales]",
+      "type": "measure",
+      "description": "Business synonym for total sales."
+    },
+    "quantity": {
+      "maps_to": "[Total Quantity]",
+      "type": "measure",
+      "description": "Total units sold."
+    },
+    "cost": {
+      "maps_to": "[Total Cost]",
+      "type": "measure",
+      "description": "Total product or transaction cost."
+    },
+    "profit": {
+      "maps_to": "[Gross Margin]",
+      "type": "measure",
+      "description": "Gross margin amount."
+    },
+    "gross profit": {
+      "maps_to": "[Gross Margin]",
+      "type": "measure",
+      "description": "Business synonym for gross margin."
+    },
+    "margin": {
+      "maps_to": "[Gross Margin %]",
+      "type": "measure",
+      "description": "Gross margin percentage."
+    },
+    "gross margin percentage": {
+      "maps_to": "[Gross Margin %]",
+      "type": "measure",
+      "description": "Gross margin as a percentage of sales."
+    },
+    "yoy": {
+      "maps_to": "[Sales YoY %]",
+      "type": "measure",
+      "description": "Year-over-year sales growth percentage."
+    },
+    "year over year": {
+      "maps_to": "[Sales YoY %]",
+      "type": "measure",
+      "description": "Year-over-year sales growth percentage."
+    },
+    "ytd": {
+      "maps_to": "[Sales YTD]",
+      "type": "measure",
+      "description": "Year-to-date sales."
+    },
+    "aov": {
+      "maps_to": "[Avg Order Value]",
+      "type": "measure",
+      "description": "Average order value."
+    },
+    "average order value": {
+      "maps_to": "[Avg Order Value]",
+      "type": "measure",
+      "description": "Average sales amount per order."
+    },
+    "customers": {
+      "maps_to": "[Customer Count]",
+      "type": "measure",
+      "description": "Number of distinct customers."
+    },
+    "category": {
+      "maps_to": "'Product'[Category]",
+      "type": "column",
+      "description": "Product category."
+    },
+    "product": {
+      "maps_to": "'Product'[ProductName]",
+      "type": "column",
+      "description": "Product name."
+    },
+    "store": {
+      "maps_to": "'Store'[StoreName]",
+      "type": "column",
+      "description": "Store name."
+    }
+  }
+}

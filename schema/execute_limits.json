@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "max_rows": 500,
+  "default_top_n": 20,
+  "max_top_n": 100,
+  "max_repair_attempts": 2,
+  "require_evaluate": true,
+  "allow_multiple_statements": false,
+  "allow_measure_definitions": false,
+  "blocked_patterns": [
+    "CREATE ",
+    "ALTER ",
+    "DELETE ",
+    "DROP ",
+    "DEFINE MEASURE",
+    "DEFINE COLUMN",
+    "DEFINE TABLE"
+  ],
+  "allowed_query_starts": [
+    "EVALUATE"
+  ],
+  "preferred_table_functions": [
+    "ROW",
+    "SUMMARIZECOLUMNS",
+    "TOPN",
+    "FILTER",
+    "ADDCOLUMNS"
+  ]
+}

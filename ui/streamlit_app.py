@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 from typing import Any
 
 import altair as alt
 import httpx
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 
 DEFAULT_API_BASE_URL = "http://127.0.0.1:8001"
@@ -35,6 +37,37 @@ EXAMPLE_QUESTIONS = [
     "Sales by category and region",
     "Highest sales month in 2023",
 ]
+
+
+QUESTION_GROUPS = {
+    "Executive": [
+        "Total sales overall",
+        "Total sales by product category",
+        "Year-over-year sales growth",
+        "Compare this year vs last year total sales",
+        "Sales YTD as of last month",
+    ],
+    "Products": [
+        "Top 5 products by quantity sold",
+        "Bottom 10 products by sales",
+        "Which category has the highest margin %?",
+        "Sales contribution % by category",
+        "Sales by category and region",
+    ],
+    "Customers": [
+        "Top 10 customers by sales",
+        "Number of distinct customers",
+        "Average sales per customer",
+        "Average order value by region",
+    ],
+    "Time & Store": [
+        "Monthly sales trend for 2023",
+        "Quarterly sales for the last two years",
+        "Highest sales month in 2023",
+        "Sales by region",
+        "Sales by store",
+    ],
+}
 
 
 def get_api_base_url() -> str:
@@ -93,6 +126,83 @@ def validation_badge(validation: dict[str, Any]) -> tuple[str, str]:
     return "🔴 Rejected", "DAX failed validation and was not executed."
 
 
+def initialize_session_state() -> None:
+    st.session_state.setdefault("question_input", "Total sales by product category")
+
+
+def render_example_question_chips() -> None:
+    st.markdown("**Example questions**")
+    st.caption("Pick a demo question, then click Ask. You can also edit the question manually.")
+
+    tabs = st.tabs(list(QUESTION_GROUPS.keys()))
+
+    for tab, (group_name, questions) in zip(tabs, QUESTION_GROUPS.items()):
+        with tab:
+            cols = st.columns(2)
+            for index, question in enumerate(questions):
+                key = f"example_{group_name.lower().replace(' ', '_')}_{index}"
+                if cols[index % 2].button(question, key=key, width="stretch"):
+                    st.session_state["question_input"] = question
+
+
+def discover_powerbi_screenshots(project_root: Path | None = None) -> list[Path]:
+    root = project_root or Path.cwd()
+    screenshot_dirs = [
+        root / "powerbi" / "screenshots",
+        root / "docs" / "images",
+    ]
+
+    screenshots: list[Path] = []
+    for directory in screenshot_dirs:
+        if not directory.exists():
+            continue
+
+        for pattern in ("*.png", "*.jpg", "*.jpeg", "*.webp"):
+            screenshots.extend(sorted(directory.glob(pattern)))
+
+    return screenshots
+
+
+def render_powerbi_report_tab() -> None:
+    st.subheader("Power BI Report Integration")
+
+    st.markdown(
+        """
+        This section is the demo bridge between the assistant and the Power BI report.
+        Use it for a live report link, embed URL, or screenshots when secure embed is not available.
+        """
+    )
+
+    report_url = os.getenv("POWERBI_REPORT_URL", "").strip()
+    screenshots = discover_powerbi_screenshots()
+
+    if report_url:
+        st.success("Power BI report URL configured.")
+        st.link_button("Open Power BI Report", report_url)
+        components.iframe(report_url, height=760, scrolling=True)
+    else:
+        st.warning("No POWERBI_REPORT_URL configured yet.")
+        st.caption(
+            "For local demos, screenshots are enough. For deployed demos, configure a secure Power BI link later."
+        )
+
+    if screenshots:
+        st.subheader("Report screenshots")
+        for screenshot in screenshots:
+            st.image(str(screenshot), caption=screenshot.name)
+    else:
+        st.info(
+            "No report screenshots found yet. Add images to powerbi/screenshots or docs/images."
+        )
+
+    with st.expander("Configuration notes"):
+        st.code(
+            '$env:POWERBI_REPORT_URL = "https://app.powerbi.com/..."\n'
+            "streamlit run .\\ui\\streamlit_app.py",
+            language="powershell",
+        )
+
+
 def render_metric_cards(response: dict[str, Any]) -> None:
     validation = response.get("validation", {})
     badge, detail = validation_badge(validation)
@@ -126,24 +236,53 @@ def render_schema_sidebar(schema: dict[str, Any]) -> None:
     measures = schema.get("measures", [])
     relationships = schema.get("relationships", [])
 
+    table_count = len(tables) if isinstance(tables, dict) else 0
+    measure_count = len(measures) if isinstance(measures, list) else 0
+    relationship_count = len(relationships) if isinstance(relationships, list) else 0
+
+    metric_cols = st.sidebar.columns(3)
+    metric_cols[0].metric("Tables", table_count)
+    metric_cols[1].metric("Measures", measure_count)
+    metric_cols[2].metric("Rels", relationship_count)
+
     with st.sidebar.expander("Tables & Columns", expanded=True):
         if isinstance(tables, dict):
             for table_name, table_value in tables.items():
                 st.markdown(f"**{table_name}**")
                 columns = table_value.get("columns", []) if isinstance(table_value, dict) else table_value
+
+                if not columns:
+                    st.caption("No columns returned.")
+                    continue
+
                 for column in columns:
-                    st.caption(str(column))
+                    if isinstance(column, dict):
+                        column_name = column.get("name") or column.get("column") or str(column)
+                    else:
+                        column_name = str(column)
+                    st.caption(f"• {column_name}")
         else:
             st.write(tables)
 
     with st.sidebar.expander("Measures", expanded=True):
-        for measure in measures:
-            st.caption(str(measure))
+        if measures:
+            for measure in measures:
+                st.caption(f"• {measure}")
+        else:
+            st.caption("No measures returned.")
 
     with st.sidebar.expander("Relationships"):
         if relationships:
             for rel in relationships:
-                st.caption(str(rel))
+                if isinstance(rel, dict):
+                    from_ref = rel.get("from") or rel.get("from_column") or rel.get("source")
+                    to_ref = rel.get("to") or rel.get("to_column") or rel.get("target")
+                    if from_ref and to_ref:
+                        st.caption(f"• {from_ref} → {to_ref}")
+                    else:
+                        st.caption(f"• {rel}")
+                else:
+                    st.caption(f"• {rel}")
         else:
             st.caption("No relationships returned by schema endpoint.")
 
@@ -266,21 +405,16 @@ def main() -> None:
     with tab_ask:
         st.subheader("Ask a question")
 
-        selected_example = st.selectbox(
-            "Example questions",
-            options=[""] + EXAMPLE_QUESTIONS,
-            index=0,
-        )
-
-        default_question = selected_example or "Total sales by product category"
+        initialize_session_state()
+        render_example_question_chips()
 
         question = st.text_input(
             "Question",
-            value=default_question,
+            key="question_input",
             placeholder="Example: Total sales by product category",
         )
 
-        ask_clicked = st.button("Ask", type="primary")
+        ask_clicked = st.button("Ask", type="primary", width="stretch")
 
         if ask_clicked:
             if not question.strip():
@@ -324,20 +458,7 @@ def main() -> None:
                 st.json(response)
 
     with tab_powerbi:
-        st.subheader("Power BI Report Integration")
-        st.info(
-            "Phase 6.1 placeholder: add report embed URL or screenshots here. "
-            "For now, this tab proves the UI has a dedicated Power BI integration surface."
-        )
-
-        report_url = os.getenv("POWERBI_REPORT_URL", "").strip()
-        if report_url:
-            st.link_button("Open Power BI Report", report_url)
-            st.components.v1.iframe(report_url, height=720, scrolling=True)
-        else:
-            st.caption(
-                "Set POWERBI_REPORT_URL in your environment later if you want to show a secure/report link."
-            )
+        render_powerbi_report_tab()
 
 
 if __name__ == "__main__":

@@ -50,6 +50,7 @@ QUESTION_GROUPS = {
     "Products": [
         "Top 5 products by quantity sold",
         "Bottom 10 products by sales",
+        "Gross margin % by category",
         "Which category has the highest margin %?",
         "Sales contribution % by category",
         "Sales by category and region",

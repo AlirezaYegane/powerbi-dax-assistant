@@ -8,7 +8,7 @@
   "pass_rate": 1.0,
   "acceptance_threshold": 0.8,
   "gate_passed": true,
-  "elapsed_ms": 5756,
+  "elapsed_ms": 4916,
   "rows": [
     {
       "index": 1,
@@ -18,7 +18,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.9,
-      "elapsed_ms": 311,
+      "elapsed_ms": 330,
       "query_shape": "single_row",
       "row_count": 1,
       "columns": [
@@ -27,7 +27,7 @@
       "dax": "EVALUATE\nROW(\"Total Sales\", [Total Sales])",
       "explanation": "The result for Total Sales is 318,411,954.12.",
       "error": null,
-      "wall_elapsed_ms": 311
+      "wall_elapsed_ms": 330
     },
     {
       "index": 2,
@@ -37,7 +37,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.85,
-      "elapsed_ms": 255,
+      "elapsed_ms": 244,
       "query_shape": "summarizecolumns",
       "row_count": 6,
       "columns": [
@@ -47,7 +47,7 @@
       "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Product'[Category],\n    \"Total Sales\", [Total Sales]\n)\nORDER BY [Total Sales] DESC",
       "explanation": "Computers has the highest Total Sales in the returned result, with a value of 57,101,664.83.",
       "error": null,
-      "wall_elapsed_ms": 255
+      "wall_elapsed_ms": 244
     },
     {
       "index": 3,
@@ -57,7 +57,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.9,
-      "elapsed_ms": 309,
+      "elapsed_ms": 241,
       "query_shape": "topn",
       "row_count": 10,
       "columns": [
@@ -67,7 +67,7 @@
       "dax": "EVALUATE\nTOPN(\n    10,\n    SUMMARIZECOLUMNS(\n        'Customer'[CustomerName],\n        \"Total Sales\", [Total Sales]\n    ),\n    [Total Sales], DESC\n)\nORDER BY [Total Sales] DESC",
       "explanation": "Sam Scott 03293 has the highest Total Sales in the returned result, with a value of 101,956.70.",
       "error": null,
-      "wall_elapsed_ms": 309
+      "wall_elapsed_ms": 241
     },
     {
       "index": 4,
@@ -77,7 +77,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.85,
-      "elapsed_ms": 321,
+      "elapsed_ms": 257,
       "query_shape": "summarizecolumns",
       "row_count": 1,
       "columns": [
@@ -87,7 +87,7 @@
       "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Store'[Region],\n    \"Total Sales\", [Total Sales]\n)\nORDER BY [Total Sales] DESC",
       "explanation": "ANZ has the highest Total Sales in the returned result, with a value of 318,411,954.12.",
       "error": null,
-      "wall_elapsed_ms": 321
+      "wall_elapsed_ms": 257
     },
     {
       "index": 5,
@@ -97,7 +97,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.85,
-      "elapsed_ms": 267,
+      "elapsed_ms": 270,
       "query_shape": "summarizecolumns",
       "row_count": 12,
       "columns": [
@@ -109,7 +109,7 @@
       "dax": "EVALUATE\nFILTER(\n    SUMMARIZECOLUMNS(\n        'Date'[Year],\n        'Date'[MonthNumber],\n        'Date'[MonthName],\n        \"Total Sales\", [Total Sales]\n    ),\n    'Date'[Year] = 2023\n)\nORDER BY 'Date'[MonthNumber]",
       "explanation": "January has the highest Year in the returned result, with a value of 2,023.",
       "error": null,
-      "wall_elapsed_ms": 267
+      "wall_elapsed_ms": 271
     },
     {
       "index": 6,
@@ -119,7 +119,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.9,
-      "elapsed_ms": 324,
+      "elapsed_ms": 223,
       "query_shape": "single_row",
       "row_count": 1,
       "columns": [
@@ -128,7 +128,7 @@
       "dax": "EVALUATE\nROW(\"Sales YoY %\", [Sales YoY %])",
       "explanation": "The result for Sales YoY % is 0.34.",
       "error": null,
-      "wall_elapsed_ms": 324
+      "wall_elapsed_ms": 223
     },
     {
       "index": 7,
@@ -138,7 +138,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.85,
-      "elapsed_ms": 283,
+      "elapsed_ms": 259,
       "query_shape": "summarizecolumns",
       "row_count": 6,
       "columns": [
@@ -148,7 +148,7 @@
       "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Product'[Category],\n    \"Gross Margin %\", [Gross Margin %]\n)\nORDER BY [Gross Margin %] DESC",
       "explanation": "Phones has the highest Gross Margin % in the returned result, with a value of 0.30.",
       "error": null,
-      "wall_elapsed_ms": 283
+      "wall_elapsed_ms": 259
     },
     {
       "index": 8,
@@ -158,7 +158,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.85,
-      "elapsed_ms": 284,
+      "elapsed_ms": 258,
       "query_shape": "summarizecolumns",
       "row_count": 1,
       "columns": [
@@ -168,7 +168,7 @@
       "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Store'[Region],\n    \"Avg Order Value\", [Avg Order Value]\n)\nORDER BY [Avg Order Value] DESC",
       "explanation": "ANZ has the highest Avg Order Value in the returned result, with a value of 3,184.12.",
       "error": null,
-      "wall_elapsed_ms": 284
+      "wall_elapsed_ms": 258
     },
     {
       "index": 9,
@@ -178,7 +178,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.9,
-      "elapsed_ms": 295,
+      "elapsed_ms": 197,
       "query_shape": "single_row",
       "row_count": 1,
       "columns": [
@@ -187,7 +187,7 @@
       "dax": "EVALUATE\nROW(\"Customer Count\", [Customer Count])",
       "explanation": "The result for Customer Count is 17,935.",
       "error": null,
-      "wall_elapsed_ms": 295
+      "wall_elapsed_ms": 197
     },
     {
       "index": 10,
@@ -197,7 +197,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.9,
-      "elapsed_ms": 305,
+      "elapsed_ms": 217,
       "query_shape": "topn",
       "row_count": 5,
       "columns": [
@@ -207,7 +207,7 @@
       "dax": "EVALUATE\nTOPN(\n    5,\n    SUMMARIZECOLUMNS(\n        'Product'[ProductName],\n        \"Total Quantity\", [Total Quantity]\n    ),\n    [Total Quantity], DESC\n)\nORDER BY [Total Quantity] DESC",
       "explanation": "Proseware Projectors 0326 has the highest Total Quantity in the returned result, with a value of 776.",
       "error": null,
-      "wall_elapsed_ms": 305
+      "wall_elapsed_ms": 217
     },
     {
       "index": 11,
@@ -217,7 +217,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.9,
-      "elapsed_ms": 258,
+      "elapsed_ms": 205,
       "query_shape": "single_row",
       "row_count": 1,
       "columns": [
@@ -226,7 +226,7 @@
       "dax": "EVALUATE\nROW(\"Sales YTD\", [Sales YTD])",
       "explanation": "The result for Sales YTD is 79,959,901.00.",
       "error": null,
-      "wall_elapsed_ms": 258
+      "wall_elapsed_ms": 205
     },
     {
       "index": 12,
@@ -236,7 +236,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.85,
-      "elapsed_ms": 278,
+      "elapsed_ms": 223,
       "query_shape": "summarizecolumns",
       "row_count": 6,
       "columns": [
@@ -246,7 +246,7 @@
       "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Product'[Category],\n    \"Gross Margin %\", [Gross Margin %]\n)\nORDER BY [Gross Margin %] DESC",
       "explanation": "Phones has the highest Gross Margin % in the returned result, with a value of 0.30.",
       "error": null,
-      "wall_elapsed_ms": 278
+      "wall_elapsed_ms": 223
     },
     {
       "index": 13,
@@ -256,7 +256,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.85,
-      "elapsed_ms": 285,
+      "elapsed_ms": 232,
       "query_shape": "summarizecolumns",
       "row_count": 75,
       "columns": [
@@ -266,7 +266,7 @@
       "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Store'[StoreName],\n    \"Total Sales\", [Total Sales]\n)\nORDER BY [Total Sales] DESC",
       "explanation": "Newcastle Store 007 has the highest Total Sales in the returned result, with a value of 4,696,729.63.",
       "error": null,
-      "wall_elapsed_ms": 285
+      "wall_elapsed_ms": 232
     },
     {
       "index": 14,
@@ -276,7 +276,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.85,
-      "elapsed_ms": 270,
+      "elapsed_ms": 193,
       "query_shape": "summarizecolumns",
       "row_count": 16,
       "columns": [
@@ -287,7 +287,7 @@
       "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Date'[Year],\n    'Date'[Quarter],\n    \"Total Sales\", [Total Sales]\n)\nORDER BY 'Date'[Year], 'Date'[Quarter]",
       "explanation": "Q1 has the highest Year in the returned result, with a value of 2,021.",
       "error": null,
-      "wall_elapsed_ms": 270
+      "wall_elapsed_ms": 193
     },
     {
       "index": 15,
@@ -297,7 +297,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.9,
-      "elapsed_ms": 286,
+      "elapsed_ms": 190,
       "query_shape": "single_row",
       "row_count": 1,
       "columns": [
@@ -308,7 +308,7 @@
       "dax": "EVALUATE\nROW(\n    \"Total Sales\", [Total Sales],\n    \"Sales LY\", [Sales LY],\n    \"Sales YoY %\", [Sales YoY %]\n)",
       "explanation": "The query executed successfully and returned 1 row(s) across 3 column(s).",
       "error": null,
-      "wall_elapsed_ms": 286
+      "wall_elapsed_ms": 190
     },
     {
       "index": 16,
@@ -318,7 +318,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.9,
-      "elapsed_ms": 254,
+      "elapsed_ms": 189,
       "query_shape": "topn",
       "row_count": 10,
       "columns": [
@@ -328,7 +328,7 @@
       "dax": "EVALUATE\nTOPN(\n    10,\n    SUMMARIZECOLUMNS(\n        'Product'[ProductName],\n        \"Total Sales\", [Total Sales]\n    ),\n    [Total Sales], ASC\n)\nORDER BY [Total Sales] ASC",
       "explanation": "AdventureWorks Lenses 0271 has the highest Total Sales in the returned result, with a value of 21,879.04.",
       "error": null,
-      "wall_elapsed_ms": 254
+      "wall_elapsed_ms": 189
     },
     {
       "index": 17,
@@ -338,7 +338,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.85,
-      "elapsed_ms": 255,
+      "elapsed_ms": 182,
       "query_shape": "summarizecolumns",
       "row_count": 6,
       "columns": [
@@ -349,7 +349,7 @@
       "dax": "EVALUATE\nADDCOLUMNS(\n    SUMMARIZECOLUMNS(\n        'Product'[Category],\n        \"Total Sales\", [Total Sales]\n    ),\n    \"Sales Contribution %\", DIVIDE([Total Sales], CALCULATE([Total Sales], ALL('Product'[Category])))\n)\nORDER BY [Total Sales] DESC",
       "explanation": "Computers has the highest Total Sales in the returned result, with a value of 57,101,664.83.",
       "error": null,
-      "wall_elapsed_ms": 255
+      "wall_elapsed_ms": 182
     },
     {
       "index": 18,
@@ -359,7 +359,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.9,
-      "elapsed_ms": 323,
+      "elapsed_ms": 214,
       "query_shape": "single_row",
       "row_count": 1,
       "columns": [
@@ -368,7 +368,7 @@
       "dax": "EVALUATE\nROW(\n    \"Average Sales per Customer\", DIVIDE([Total Sales], [Customer Count])\n)",
       "explanation": "The result for Average Sales per Customer is 17,753.66.",
       "error": null,
-      "wall_elapsed_ms": 323
+      "wall_elapsed_ms": 214
     },
     {
       "index": 19,
@@ -378,7 +378,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.85,
-      "elapsed_ms": 283,
+      "elapsed_ms": 559,
       "query_shape": "summarizecolumns",
       "row_count": 6,
       "columns": [
@@ -389,7 +389,7 @@
       "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Product'[Category],\n    'Store'[Region],\n    \"Total Sales\", [Total Sales]\n)\nORDER BY [Total Sales] DESC",
       "explanation": "Computers has the highest Total Sales in the returned result, with a value of 57,101,664.83.",
       "error": null,
-      "wall_elapsed_ms": 283
+      "wall_elapsed_ms": 559
     },
     {
       "index": 20,
@@ -399,7 +399,7 @@
       "execution_passed": true,
       "repaired": false,
       "confidence": 0.9,
-      "elapsed_ms": 301,
+      "elapsed_ms": 221,
       "query_shape": "topn",
       "row_count": 1,
       "columns": [
@@ -411,7 +411,7 @@
       "dax": "EVALUATE\nTOPN(\n    1,\n    SUMMARIZECOLUMNS(\n        'Date'[Year],\n        'Date'[MonthNumber],\n        'Date'[MonthName],\n        \"Total Sales\", [Total Sales]\n    ),\n    [Total Sales], DESC\n)\nORDER BY [Total Sales] DESC",
       "explanation": "August has the highest Year in the returned result, with a value of 2,021.",
       "error": null,
-      "wall_elapsed_ms": 301
+      "wall_elapsed_ms": 221
     }
   ]
 }

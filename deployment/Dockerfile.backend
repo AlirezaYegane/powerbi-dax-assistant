@@ -1,16 +1,27 @@
 FROM python:3.11-slim
 
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
-ENV PIP_NO_CACHE_DIR=1
-
 WORKDIR /app
 
-COPY requirements.txt /app/requirements.txt
-RUN pip install --upgrade pip && pip install -r /app/requirements.txt
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
 
-COPY app /app/app
-COPY schema /app/schema
+# Backend image: core deps only by default.
+# Add --build-arg INSTALL_LLM=1 / INSTALL_AZURE=1 to enable the optional layers.
+ARG INSTALL_LLM=0
+ARG INSTALL_AZURE=0
+
+COPY requirements-core.txt ./requirements-core.txt
+COPY requirements-llm.txt  ./requirements-llm.txt
+COPY requirements-azure.txt ./requirements-azure.txt
+
+RUN pip install --upgrade pip \
+ && pip install -r requirements-core.txt \
+ && if [ "$INSTALL_LLM"   = "1" ]; then pip install -r requirements-llm.txt;   fi \
+ && if [ "$INSTALL_AZURE" = "1" ]; then pip install -r requirements-azure.txt; fi
+
+COPY app ./app
+COPY schema ./schema
 
 EXPOSE 8001
 

@@ -1,18 +1,24 @@
 FROM python:3.11-slim
 
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
-ENV PIP_NO_CACHE_DIR=1
-
 WORKDIR /app
 
-COPY requirements.txt /app/requirements.txt
-RUN pip install --upgrade pip && pip install -r /app/requirements.txt
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
 
-COPY ui /app/ui
-COPY schema /app/schema
-COPY powerbi/screenshots /app/powerbi/screenshots
-COPY docs/images /app/docs/images
+# UI needs core (for shared models / utilities reachable via API responses)
+# plus the Streamlit / Altair stack.
+COPY requirements-core.txt ./requirements-core.txt
+COPY requirements-ui.txt   ./requirements-ui.txt
+
+RUN pip install --upgrade pip \
+ && pip install -r requirements-core.txt \
+ && pip install -r requirements-ui.txt
+
+COPY ui ./ui
+COPY schema ./schema
+COPY powerbi/screenshots ./powerbi/screenshots
+COPY docs/images ./docs/images
 
 EXPOSE 8501
 

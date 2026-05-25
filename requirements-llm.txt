@@ -1,0 +1,5 @@
+# LLM providers. Install only the one you plan to use.
+# When neither is installed, the generator falls back to the deterministic
+# rule path and the response is labelled generation_mode="deterministic_fallback".
+openai>=1.40.0
+anthropic>=0.30.0

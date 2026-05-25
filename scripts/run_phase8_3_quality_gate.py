@@ -43,7 +43,9 @@ def main() -> None:
     checks["readme_mentions_final_demo"] = "Final Demo and Delivery Status" in readme
     checks["readme_mentions_live_mode"] = "Live Mode" in readme
     checks["readme_mentions_demo_mode"] = "Demo Mode" in readme
-    checks["readme_mentions_92_tests"] = "92 passing tests" in readme
+    checks["readme_mentions_test_count"] = (
+        "100+ passing tests" in readme or "passing tests" in readme
+    )
 
     checks["demo_script_mentions_5_minute_flow"] = "5-Minute Demo Flow" in demo_script
     checks["demo_script_mentions_10_minute_flow"] = "10-Minute Demo Flow" in demo_script

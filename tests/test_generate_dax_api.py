@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import os
+from unittest.mock import patch
+
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -8,6 +11,7 @@ from app.main import app
 client = TestClient(app)
 
 
+@patch.dict("os.environ", {"USE_LLM_GENERATOR": "false"})
 def test_generate_dax_endpoint_returns_query() -> None:
     response = client.post(
         "/generate-dax",
@@ -23,6 +27,7 @@ def test_generate_dax_endpoint_returns_query() -> None:
     assert payload["confidence"] >= 0.8
 
 
+@patch.dict("os.environ", {"USE_LLM_GENERATOR": "false"})
 def test_generated_dax_passes_validator_endpoint() -> None:
     generated = client.post(
         "/generate-dax",

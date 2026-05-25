@@ -1,0 +1,12 @@
+# Core runtime — backend API, Power BI executor, schema, validator, generator.
+# This is the smallest set the FastAPI service needs to run.
+msal
+requests
+python-dotenv
+pandas
+numpy
+pytest
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+httpx>=0.27.0

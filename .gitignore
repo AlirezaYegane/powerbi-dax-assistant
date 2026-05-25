@@ -1,6 +1,16 @@
-.venv/
 .env
+.claude/
+artifacts/audit/
+artifacts/wip_backups/
+.pytest_cache/
 __pycache__/
 *.pyc
-.vscode/
-powerbi/*.pbix
+.venv/
+
+# generated quality-gate outputs
+artifacts/phase5_quality_gate/report.json
+artifacts/phase5_quality_gate/report.md
+artifacts/phase7_quality_gate/report.json
+artifacts/phase7_quality_gate/report.md
+artifacts/phase8_global_quality_gate/report.json
+artifacts/phase8_global_quality_gate/report.md

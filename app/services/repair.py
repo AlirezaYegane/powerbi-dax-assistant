@@ -1,8 +1,15 @@
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass
 from typing import Any
+
+
+REPAIR_MODE_NONE = "none"
+REPAIR_MODE_SUGGESTION = "suggestion_repair"
+REPAIR_MODE_LLM = "llm_repair"
+REPAIR_MODE_FAILED = "failed"
 
 
 @dataclass(frozen=True)
@@ -12,6 +19,7 @@ class RepairAttempt:
     dax_after: str
     applied: bool
     reason: str
+    mode: str = REPAIR_MODE_SUGGESTION
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -20,6 +28,7 @@ class RepairAttempt:
             "dax_after": self.dax_after,
             "applied": self.applied,
             "reason": self.reason,
+            "mode": self.mode,
         }
 
 
@@ -125,7 +134,67 @@ def _remove_markdown_fences(dax: str) -> str:
     return text.strip()
 
 
-def repair_dax(
+def _llm_repair_enabled() -> bool:
+    flag = (os.getenv("USE_LLM_REPAIR") or os.getenv("USE_LLM_GENERATOR") or "").strip().lower()
+    if flag in {"0", "false", "no", "off"}:
+        return False
+    try:
+        from app.services.llm_interface import is_llm_enabled
+
+        return is_llm_enabled()
+    except ImportError:  # pragma: no cover
+        return False
+
+
+def _try_llm_repair(
+    *,
+    question: str,
+    dax: str,
+    validation: dict[str, Any],
+    attempt: int,
+) -> RepairAttempt | None:
+    try:
+        from app.services.llm_interface import (
+            LlmCallError,
+            LlmNotConfiguredError,
+            repair_dax_via_llm,
+        )
+    except ImportError:  # pragma: no cover
+        return None
+
+    try:
+        repaired_dax = repair_dax_via_llm(
+            question=question,
+            bad_dax=dax,
+            validation=validation,
+        )
+    except (LlmCallError, LlmNotConfiguredError):
+        return None
+    except Exception:  # pragma: no cover - defensive
+        return None
+
+    if not repaired_dax or repaired_dax.strip() == dax.strip():
+        return RepairAttempt(
+            attempt=attempt,
+            dax_before=dax,
+            dax_after=dax,
+            applied=False,
+            reason="LLM repair produced no change.",
+            mode=REPAIR_MODE_LLM,
+        )
+
+    return RepairAttempt(
+        attempt=attempt,
+        dax_before=dax,
+        dax_after=repaired_dax,
+        applied=True,
+        reason="Applied LLM-based repair from validator errors.",
+        mode=REPAIR_MODE_LLM,
+    )
+
+
+def _suggestion_repair(
+    *,
     question: str,
     dax: str,
     validation: dict[str, Any],
@@ -150,7 +219,7 @@ def repair_dax(
             )
 
     if repaired != dax:
-        reason = "Applied deterministic repair"
+        reason = "Applied deterministic suggestion repair"
         if applied_replacements:
             reason += ": " + "; ".join(applied_replacements)
         return RepairAttempt(
@@ -159,6 +228,7 @@ def repair_dax(
             dax_after=repaired,
             applied=True,
             reason=reason,
+            mode=REPAIR_MODE_SUGGESTION,
         )
 
     return RepairAttempt(
@@ -167,4 +237,39 @@ def repair_dax(
         dax_after=dax,
         applied=False,
         reason="No deterministic repair could be applied.",
+        mode=REPAIR_MODE_SUGGESTION,
+    )
+
+
+def repair_dax(
+    question: str,
+    dax: str,
+    validation: dict[str, Any],
+    attempt: int,
+) -> RepairAttempt:
+    """Repair a failed DAX query.
+
+    Strategy:
+      1. If an LLM is configured (and not explicitly disabled), ask it to
+         produce a corrected query. This is the strongest signal because it
+         can rewrite the whole query, not just patch tokens.
+      2. Otherwise (or if the LLM call fails or doesn't change anything),
+         fall back to the deterministic suggestion repair which applies the
+         validator's literal `old -> new` replacements.
+    """
+    if _llm_repair_enabled():
+        llm_attempt = _try_llm_repair(
+            question=question,
+            dax=dax,
+            validation=validation,
+            attempt=attempt,
+        )
+        if llm_attempt is not None and llm_attempt.applied:
+            return llm_attempt
+
+    return _suggestion_repair(
+        question=question,
+        dax=dax,
+        validation=validation,
+        attempt=attempt,
     )

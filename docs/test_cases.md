@@ -24,7 +24,7 @@ python scripts/run_phase5_quality_gate.py
 |---|---|---|
 | Phase 4 generator gate | The 20 questions produce DAX that passes validation | `artifacts/phase4_quality_gate/report.json` |
 | Phase 5 ask pipeline | All 20 questions execute against the real Power BI model | `artifacts/phase5_quality_gate/report.json` |
-| Phase 7 deployment | Dockerfile / compose / Azure config contract exist | `artifacts/phase7_quality_gate/report.json` |
+| Phase 7 deployment | Dockerfile / compose / container config exist | `artifacts/phase7_quality_gate/report.json` |
 | Phase 8 global gate | File presence, pytest count, tag list, secret absence | `artifacts/phase8_global_quality_gate/report.json` |
 
 ## The 20 business questions
@@ -92,9 +92,10 @@ Exercised by `tests/test_repair.py`:
 
 Exercised by `tests/test_secrets_provider.py`:
 
-- No Key Vault configured → reads from env.
-- Key Vault configured → prefers Key Vault, falls back to env on failure.
-- Neither source has value → returns the default.
+- No external vault configured → reads from environment.
+- External vault configured → prefers the vault and falls back to env on
+  failure.
+- Neither source has a value → returns the default.
 - `SecretLookup.__repr__` never includes the secret value.
 
 ## Health endpoint cases

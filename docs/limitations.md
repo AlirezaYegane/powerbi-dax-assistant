@@ -40,21 +40,13 @@ extension paths.
 
 ## Optional extensions
 
-These are deliberately optional in the agreed delivery:
+These are deliberately optional in this assessment delivery:
 
-- **LLM mode** (`USE_LLM_GENERATOR=true` + `LLM_PROVIDER=...`).
+- **LLM mode** (`USE_LLM_GENERATOR=true` + `LLM_PROVIDER=openai|anthropic`).
   The assistant works without an LLM by using the deterministic
   schema-grounded generator. When an LLM provider key is available, the
   LLM path is used automatically for free-form paraphrases and richer
-  repair, with safe fallback to the deterministic path if the call
-  fails.
-- **Azure Key Vault** (`KEY_VAULT_NAME` or `AZURE_KEY_VAULT_URL`).
-  The `SecretProvider` resolves secrets from Key Vault via
-  `DefaultAzureCredential` when configured, and otherwise reads from
-  environment variables.
-- **Azure App Service / Bicep deployment.** A minimal Bicep skeleton and
-  a deployment checklist are included for the production path. They are
-  not exercised in the local demo.
+  repair, with safe fallback to the deterministic path if the call fails.
 
 ## What this project is not
 

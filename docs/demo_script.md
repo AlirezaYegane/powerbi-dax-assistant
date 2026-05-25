@@ -74,9 +74,8 @@ Close on the engineering posture:
 - Real Power BI ExecuteQueries execution against a published model
 - Audit log with sensitive-value redaction
 - 100+ passing tests at the current milestone
-- Local-first delivery, with optional Azure Key Vault / App Service /
-  Bicep deployment paths and an optional LLM provider available
-  whenever they become useful
+- Local-first delivery with an optional LLM provider that can be wired
+  in whenever it becomes useful
 
 ## 10-Minute Demo Flow
 
@@ -106,15 +105,13 @@ panel's own CSV download for downstream analysis.
 Switch focus to the report screenshots and confirm visually that the
 assistant's answer matches the dashboard.
 
-### E. Production-aware architecture (60s)
+### E. Extensibility (60s)
 
-Mention the optional extension paths:
+Mention the optional extension path:
 
-- Azure Key Vault for secret resolution
-- App Service container deployment with Bicep
-- Optional LLM provider for free-form paraphrase support
-
-These are extension paths and are not required for the local demo.
+- Optional LLM provider (OpenAI or Anthropic) for free-form paraphrase
+  support and richer auto-repair. The deterministic generator covers
+  the assessment scope on its own.
 
 ## Best demo questions
 
@@ -145,5 +142,5 @@ If the network or Power BI service is flaky:
 
 A local-first natural-language-to-DAX assistant for Power BI, with
 schema-grounded generation, fail-closed validation, real `executeQueries`
-execution, audit logging, a Power BI report companion, and optional
-production extensions for Azure and for an LLM provider.
+execution, audit logging, and a Power BI report companion. Built as the
+Agile Insights technical assessment.

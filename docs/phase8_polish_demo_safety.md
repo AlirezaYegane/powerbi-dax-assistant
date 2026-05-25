@@ -26,7 +26,7 @@ Every cached result is labelled as:
 
 > Demo Mode — cached result, not live API
 
-This protects the demo from Power BI tenant issues, Azure outages, token problems, or network problems while keeping the project honest.
+This protects the demo from Power BI tenant issues, token problems, or network problems while keeping the project honest.
 
 ## Audit Log Principle
 

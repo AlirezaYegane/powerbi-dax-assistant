@@ -33,7 +33,7 @@ that powers the dashboard.
   results and audit log, schema explorer, Power BI report companion
 - Audit logging with sensitive-value redaction
 - Demo mode with an honest cached-result label
-- Optional LLM extension and optional Azure deployment path
+- Optional LLM extension (OpenAI or Anthropic)
 
 ## Technical stack
 
@@ -43,7 +43,7 @@ that powers the dashboard.
 - Microsoft Entra ID service principal (auth)
 - pytest · quality gate scripts
 - Docker (verified locally)
-- Optional: OpenAI / Anthropic / Azure OpenAI · Azure Key Vault · App Service · Bicep
+- Optional: OpenAI or Anthropic LLM provider
 
 ## Architecture summary
 
@@ -66,8 +66,9 @@ Streamlit UI → FastAPI backend → schema service → DAX generator
   fabricates a Total Sales number.
 - I added a Power BI report companion to the UI so the audience can see
   that the assistant and the dashboard agree.
-- I delivered a credible local-first product and kept the Azure /
-  Key Vault / Bicep path open as an optional production extension.
+- I delivered a credible local-first product for the Agile Insights
+  technical assessment, with an optional LLM-provider path left clean
+  in case it becomes useful.
 
 ## Current quality status
 

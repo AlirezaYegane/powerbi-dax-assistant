@@ -1,4 +1,6 @@
-# Azure-Powered Power BI DAX Assistant — Project Report
+# Power BI DAX Assistant — Project Report
+
+> Built as the Agile Insights technical assessment.
 
 ## 1. Project Overview
 
@@ -52,8 +54,7 @@ Streamlit UI  ──►  FastAPI backend  ──►  Schema service
 | Executor | Acquires the Entra ID token and calls `executeQueries`; normalises the response |
 | Audit log | Per-request JSONL with sensitive metadata redacted |
 | Power BI semantic model | The single source of truth — same model that powers the report |
-| Optional LLM provider | OpenAI, Anthropic, or Azure OpenAI; enables free-form paraphrase support |
-| Optional Azure path | Key Vault secret resolution, App Service container deployment, Bicep template |
+| Optional LLM provider | OpenAI or Anthropic; enables free-form paraphrase support |
 
 ## 4. Key Engineering Highlights
 
@@ -106,26 +107,21 @@ Streamlit UI  ──►  FastAPI backend  ──►  Schema service
 
 ## 6. Final Delivery Scope
 
-The agreed final delivery is **local-first and Power BI-backed**. The
-project runs end to end on a single developer machine, against a real
-published Power BI semantic model, with the full validation, execution,
-and audit pipeline.
+The delivery is **local-first and Power BI-backed**. The project runs end
+to end on a single developer machine, against a real published Power BI
+semantic model, with the full validation, execution, and audit pipeline.
 
 - **LLM mode is an optional extension.** The deterministic schema-grounded
-  generator covers the demo reliably. When an LLM provider key is
-  available, the LLM path is automatically used for free-form paraphrases
-  and richer repair, with safe fallback to the deterministic path.
-- **Azure deployment is an optional extension.** Key Vault secret
-  resolution, container Dockerfiles, an App Service deployment checklist,
-  and a Bicep IaC skeleton are included for the production path. They are
-  not required for the agreed handoff.
+  generator covers the assessment scope reliably on its own. When an LLM
+  provider key (OpenAI or Anthropic) is configured, the LLM path is used
+  automatically for free-form paraphrases and richer repair, with safe
+  fallback to the deterministic path.
 
 ## 7. Final Outcome
 
 The project ships as a credible, demo-ready Power BI analytics assistant:
-governed natural-language access to a real semantic model, with a
-production-aware architecture, a polished Streamlit experience, a Power BI
-report companion, and clear extension paths to Azure and to an LLM
-provider when those become useful. Numbers come from the real model;
-queries that would hallucinate never run; the demo holds up under
-scrutiny.
+governed natural-language access to a real semantic model, a Streamlit
+experience designed as a product, a Power BI report companion, and a
+clear optional path to LLM-backed paraphrase support. Numbers come from
+the real model; queries that would hallucinate never run; the demo holds
+up under scrutiny.

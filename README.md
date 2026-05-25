@@ -1,177 +1,232 @@
 # Power BI DAX Assistant
 
-A local-first analytics assistant that lets a business user ask sales
-questions in plain English, generates schema-grounded DAX, validates it
-against the real Power BI semantic model, executes it through the official
-`executeQueries` REST API, and returns a real result table with a one-line
-business answer. The DAX never escapes the model's allow-list, the query
-never runs until validation passes, and the numbers always match the
-governed dashboard.
+A local-first natural-language assistant for Power BI. A user types a sales
+question; the system generates a schema-grounded DAX query, validates it
+against the real semantic model, executes it through the Power BI
+`executeQueries` REST API, and returns a governed result with a one-line
+business answer.
 
 ![Main assistant experience](docs/images/streamlit_assistant_main.png)
 
 ---
 
-## Why this matters
+## 1. Project Summary
 
-- **Removes the DAX bottleneck.** Business users get answers without waiting
-  for a BI developer to write a measure.
-- **Self-service that stays governed.** Every answer is computed by the
-  Power BI semantic model itself — same measures, same row-level security,
-  same numbers as the report.
-- **No raw-data exposure.** The generation layer only ever sees the model
-  card (tables, columns, measures, relationships), never raw rows.
-- **Bridges dashboards and conversation.** A natural-language interface
-  *plus* a dashboard companion view, both pointing at the same model.
+The assistant runs entirely on a local developer machine and talks to a
+published Power BI semantic model. Every answer is computed by Power BI
+itself — same measures, same time intelligence, same numbers as the
+governed report. The DAX never escapes the model's allow-list, and the
+validator runs before any query reaches Power BI.
 
----
+## 2. Assessment Context
 
-## Screenshots
+This project was built as a technical assessment for **Agile Insights**.
+The brief was to demonstrate skills across Power BI modelling, DAX
+generation, REST integration, validation engineering, testing, and product
+delivery. The deliverable is intentionally local-first: one FastAPI
+service, one Streamlit UI, one published Power BI model, and a clear
+pipeline between them.
 
-### Main assistant experience
+## 3. Core Capabilities
 
-![Result table and chart](docs/images/streamlit_result_table.png)
-![Answer continued](docs/images/streamlit_answer_continued.png)
+- **Schema-grounded DAX generation.** The generator only references
+  tables, columns, and measures present in the model card; it prefers
+  existing measures over recomputing business logic.
+- **Fail-closed validation gate.** Structural, reference, safety, and
+  Power BI compatibility checks. Unknown tables, unknown columns,
+  unknown measures, multi-statement queries, and unbounded scans are
+  rejected with precise error codes and fuzzy suggestions.
+- **Real Power BI execution.** Queries run through the official
+  `executeQueries` REST API against the published semantic model.
+- **Safe unsupported-question handling.** If the assistant cannot ground
+  a question, it returns an explicit "out of scope" response rather than
+  fabricating a Total Sales number.
+- **Bounded auto-repair.** Deterministic suggestion repair (and an
+  optional LLM rewrite when configured) capped at a small attempt count.
+- **Audit log** per request, with sensitive metadata redacted.
+- **Premium Streamlit UI** with clickable example chips, CSV export, a
+  schema explorer, and a Power BI report companion.
+- **Quality gates** covering the validator, the generator, the full
+  `/ask` pipeline against the live model, and a global project gate.
 
-### Power BI report companion
-
-![Power BI report overview](docs/images/powerbi_report_overview.png)
-![Sales performance](docs/images/powerbi_sales_performance.png)
-![Customer insights](docs/images/powerbi_customer_insights.png)
-
-### Validation, schema and run details
-
-![Validation detail](docs/images/streamlit_validation_detail.png)
-![Schema panel](docs/images/streamlit_schema_panel.png)
-![Run detail](docs/images/streamlit_run_detail.png)
-
----
-
-## Architecture
+## 4. Architecture Overview
 
 ```
-Streamlit UI  ──►  FastAPI backend  ──►  Schema service
-                                    ──►  DAX generator   (deterministic; optional LLM)
-                                    ──►  Validator       (anti-hallucination gate)
-                                    ──►  Executor        ──►  Power BI executeQueries
-                                    ──►  Audit log
+Streamlit UI ─► FastAPI backend ─► Schema service
+                                ─► DAX generator   (schema-grounded; optional LLM)
+                                ─► Validator       (fail-closed gate)
+                                ─► Executor        ─► Power BI executeQueries
+                                ─► Audit log
 ```
 
 | Component | Responsibility |
 |---|---|
-| **Streamlit UI** | Question entry, clickable examples, DAX panel, validation badges, result table + CSV, schema explorer, Power BI screenshot companion |
-| **FastAPI backend** | Orchestrates `/ask`, `/generate-dax`, `/validate-dax`, `/schema`, `/health`, `/audit/recent`, `/demo/*` |
-| **Schema service** | Loads the model card and exposes the allow-list to the generator and validator |
-| **DAX generator** | Schema-grounded query generation (deterministic intent router; optional LLM if a provider is configured) |
-| **Validator** | Structural, reference, safety, and Power BI compatibility checks — fail-closed |
-| **Executor** | Acquires the Entra ID token and calls Power BI `executeQueries`; normalises the response |
-| **Audit log** | Per-request JSONL with sensitive metadata redacted |
-| **Optional LLM provider** | OpenAI, Anthropic, or Azure OpenAI; enables free-form paraphrase support |
-| **Optional Azure path** | Key Vault secret resolution, App Service container deployment, Bicep template |
+| Streamlit UI | Question entry, clickable examples, DAX panel, validation badges, result table, CSV export, schema explorer, Power BI report companion |
+| FastAPI backend | Orchestrates `/ask`, `/generate-dax`, `/validate-dax`, `/schema`, `/health`, `/audit/recent`, `/demo/*` |
+| Schema service | Loads the model card and exposes the allow-list to generator and validator |
+| DAX generator | Schema-grounded query generation; deterministic intent router with an optional LLM provider |
+| Validator | Structural, reference, safety, and Power BI compatibility checks |
+| Executor | Acquires a Microsoft Entra ID token and calls `executeQueries`; normalises the response |
+| Audit log | Per-request JSONL with sensitive metadata redacted |
+| Optional LLM provider | OpenAI or Anthropic — enables free-form paraphrase support |
 
-Full diagram and design notes in [docs/architecture.md](docs/architecture.md).
+The full diagram and design notes live in [docs/architecture.md](docs/architecture.md).
 
----
+## 5. Local Setup
 
-## Local-first quickstart (Windows PowerShell)
+Windows (PowerShell):
 
 ```powershell
-# 1. Create and activate a virtual environment
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-
-# 2. Install dependencies (umbrella file installs core + UI + optional layers)
 pip install -r requirements.txt
-
-# 3. Configure Power BI access
 copy .env.example .env
-notepad .env   # fill in PBI_TENANT_ID, PBI_CLIENT_ID, PBI_CLIENT_SECRET,
-               # PBI_WORKSPACE_ID, PBI_DATASET_ID
-
-# 4. Start the backend
-uvicorn app.main:app --reload --port 8001
-
-# 5. In a second terminal, start the UI
-streamlit run ui/streamlit_app.py
-
-# 6. Run the test suite
-pytest -q
+notepad .env   # fill in the variables listed below
 ```
 
-On macOS / Linux replace `.\.venv\Scripts\Activate.ps1` with
-`source .venv/bin/activate` and `copy` with `cp`.
+macOS / Linux:
 
-For leaner installs use the split requirement files:
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+$EDITOR .env
+```
+
+For a leaner install you can use the split files:
 `pip install -r requirements-core.txt -r requirements-ui.txt`.
 
----
+## 6. Environment Variables
 
-## Demo flow
+The assistant requires a published Power BI semantic model and a
+Microsoft Entra ID app registration that the Power BI tenant authorises
+to call the `executeQueries` REST API.
 
-1. **Ask a business question** — type, or click one of the recommended chips.
-2. **Generated DAX appears** in a syntax-highlighted panel.
-3. **Validation gate** runs structural / reference / safety / compatibility
-   checks against the live model schema.
-4. **`executeQueries`** runs the validated query against the published Power
-   BI semantic model.
-5. **The UI shows** the result table, a one-line business answer, and an
-   auto-chart when the shape fits.
-6. **The Power BI screenshots** beside the assistant show the same numbers
-   on the governed dashboard.
+| Variable | Purpose |
+|---|---|
+| `PBI_TENANT_ID` | Microsoft Entra tenant ID for the Power BI workspace |
+| `PBI_CLIENT_ID` | Entra app registration client ID |
+| `PBI_CLIENT_SECRET` | Entra app registration client secret |
+| `PBI_WORKSPACE_ID` | Power BI workspace (group) ID containing the dataset |
+| `PBI_DATASET_ID` | Published semantic model (dataset) ID |
+| `DAX_ASSISTANT_API_URL` | Base URL for the Streamlit UI to call the backend (default `http://127.0.0.1:8001`) |
+| `POWERBI_REPORT_URL` | Optional — embed URL for the published Power BI report |
+| `USE_LLM_GENERATOR` | Optional — set to `false` to force the deterministic generator |
+| `LLM_PROVIDER` | Optional — `openai` or `anthropic` |
+| `LLM_MODEL` | Optional — model name for the chosen provider |
+| `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | Optional — only if the LLM provider is enabled |
 
----
+A full template lives in `.env.example`. Do not commit `.env`.
 
-## Quality gates and tests
-
-- **100+ passing tests** covering validator, generator, repair loop,
-  executor, schema service, secret provider, `/health`, and UI helpers.
-- **Phase 5 quality gate** executes the full pipeline against the live
-  Power BI semantic model and records intent, generation mode, validation,
-  repair mode, attempts used, and confidence per question
-  (`artifacts/phase5_quality_gate/report.json`).
-- **Phase 8 global gate** checks file presence, secret absence, doc
-  coverage, and pytest health (`artifacts/phase8_global_quality_gate/report.md`).
-- **Backend Docker build** verified: `docker build -f deployment/Dockerfile .`
-  on Docker Desktop 28.x.
+## 7. Running the API
 
 ```powershell
+uvicorn app.main:app --reload --port 8001
+```
+
+Sanity-check the backend:
+
+```powershell
+curl http://127.0.0.1:8001/health
+curl http://127.0.0.1:8001/schema
+```
+
+## 8. Running the Streamlit UI
+
+In a second terminal:
+
+```powershell
+streamlit run ui/streamlit_app.py
+```
+
+The UI defaults to `http://localhost:8501` and calls the backend at the
+URL given by `DAX_ASSISTANT_API_URL`.
+
+## 9. Running Tests / Quality Gates
+
+```powershell
+# Full static suite (no Power BI / no LLM required)
 pytest -q
+
+# End-to-end against the live Power BI semantic model (requires .env)
 python scripts/run_phase5_quality_gate.py --max-questions 3
+
+# Project-wide gate: file presence, secret absence, doc coverage, pytest count
 python scripts/run_phase8_4_global_quality_gate.py
 ```
 
----
+Expected results: 100+ tests passing, Phase 5 mini gate reports a 100%
+pass rate against the live model, Phase 8 global gate reports
+`status: passed`.
 
-## Optional extensions
+## 10. Demo Flow
 
-These are production extension paths, not required for the local demo:
+1. Type a sales question or click one of the recommended chips.
+2. The generated `EVALUATE` query appears in the DAX panel.
+3. The validation gate runs structural / reference / safety /
+   compatibility checks against the live allow-list.
+4. The executor calls `executeQueries` on the published Power BI model.
+5. The UI shows the result table, an auto-chart when the shape fits, and
+   a one-line business answer.
+6. The Power BI report companion screenshots beside the assistant show
+   the same model answering the same question on the governed
+   dashboard.
 
-- **LLM generation and repair.** Set `LLM_PROVIDER=openai|anthropic|azure_openai`
-  and the matching API key in `.env`. When enabled, free-form paraphrases
-  are supported and the repair loop can rewrite invalid DAX with full
-  context. When not enabled, the assistant uses the deterministic
-  schema-grounded generator.
-- **Azure Key Vault secrets.** Set `KEY_VAULT_NAME` (or `AZURE_KEY_VAULT_URL`)
-  to resolve secrets via `DefaultAzureCredential` instead of `.env`.
-- **Azure App Service + Bicep deployment.** A minimal IaC skeleton lives at
-  [deployment/bicep/main.bicep](deployment/bicep/main.bicep); see
-  [deployment/azure_iac_plan.md](deployment/azure_iac_plan.md).
+A full script for the 5-minute and 10-minute demo flows lives in
+[docs/demo_script.md](docs/demo_script.md).
 
----
+## 11. UI Test Video
 
-## Scope statement
+A short demo / testing recording of the Streamlit UI lives at the path
+below. Drop the file into place (recommended name: `ui-demo.mp4`) before
+the assessment review.
 
-The agreed final delivery is **local-first and Power BI-backed**.
-Azure live deployment and paid LLM execution are available as extension
-paths but are not required for this handoff. The local demo runs against a
-real Power BI semantic model with the deterministic schema-grounded
-generator and the full validation, execution, and audit pipeline.
+[UI Demo Video](docs/demo/video/ui-demo.mp4)
 
----
+## 12. Important Project Files
 
-## Docs
+| Path | Purpose |
+|---|---|
+| `app/main.py` | FastAPI application + routes |
+| `app/services/generator.py` | Schema-grounded DAX generator |
+| `app/services/validator.py` | Multi-layer DAX validator |
+| `app/services/executor.py` | Power BI `executeQueries` client |
+| `app/services/ask_pipeline.py` | End-to-end `/ask` orchestration |
+| `app/services/repair.py` | Bounded repair loop |
+| `app/services/audit.py` | Audit log writer with redaction |
+| `app/auth/entra.py` | Microsoft Entra ID client-credentials token |
+| `ui/streamlit_app.py` | Streamlit UI |
+| `schema/model_card.json` | Allow-list consumed by generator + validator |
+| `schema/business_glossary.json` | Business-term to measure/column mapping |
+| `schema/execute_limits.json` | Validator and execution policy |
+| `powerbi/model.pbix` | Power BI semantic model |
+| `powerbi/measures.dax` | Hand-authored measures |
+| `tests/` | pytest suite |
+| `scripts/run_phase5_quality_gate.py` | Live-pipeline quality gate |
+| `scripts/run_phase8_4_global_quality_gate.py` | Global project gate |
+| `docs/` | Documentation set |
 
-- [Project report (two pages)](docs/project_report_two_page.md)
+## 13. Limitations / Notes
+
+- The assistant is read-only and intentionally scoped to aggregation,
+  group-by, simple filters, and basic time intelligence over the
+  existing measures.
+- The deterministic generator covers a curated set of canonical business
+  questions plus paraphrases via the business glossary. Free-form
+  questions outside that set are either handled by the optional LLM
+  extension or surfaced as an explicit "out of supported scope" response.
+- The "Contoso-style" dataset under `data/processed/` is synthesised for
+  reproducibility (see `scripts/generate_phase1_sales_data.py`); it has
+  the same star-schema shape but locally generated values.
+- `executeQueries` enforces a per-call row cap and rejects multi-
+  statement queries; the validator enforces the bounded-query rule via
+  `schema/execute_limits.json`.
+- The Power BI tenant must allow service-principal access to the Power
+  BI APIs and grant the app registration access to the workspace.
+
+Full reference docs:
+
 - [Architecture](docs/architecture.md)
 - [Power BI model](docs/powerbi_model.md)
 - [Power BI report integration](docs/powerbi_report_integration.md)
@@ -179,48 +234,40 @@ generator and the full validation, execution, and audit pipeline.
 - [Demo script](docs/demo_script.md)
 - [Test cases](docs/test_cases.md)
 - [Limitations](docs/limitations.md)
-- [Azure setup (optional)](docs/azure_setup.md)
-- [Azure IaC plan (optional)](deployment/azure_iac_plan.md)
-- [Deployment checklist (optional)](deployment/deployment_checklist.md)
-- [Final delivery checklist](docs/final_delivery_checklist.md)
-- [Project showcase summary](docs/project_showcase_summary.md)
+- [Two-page project report](docs/project_report_two_page.md)
 
 <!-- PHASE8_FINAL_DEMO_START -->
 ## Final Demo and Delivery Status
 
-This release is the agreed local-first delivery. The assistant runs end to
-end on a single developer machine, against a real published Power BI
-semantic model, with the full pipeline: schema-grounded DAX generation,
-validation, `executeQueries` execution, business explanation, and audit log.
+This is the local-first delivery for the Agile Insights technical
+assessment. The assistant runs end to end on a single developer machine
+against a real published Power BI semantic model, with the full pipeline:
+schema-grounded DAX generation, validation, `executeQueries` execution,
+business explanation, and audit log.
 
 ### Demo modes
 
-- **Live mode** — the default flow described above; runs through the local
-  FastAPI backend and the live Power BI semantic model.
+- **Live mode** — the default flow; runs through the local FastAPI
+  backend and the live Power BI semantic model.
 - **Demo mode** — cached results clearly labelled
-  `Demo Mode — cached result, not live API`, available as a safety net for
-  presentations on flaky networks.
+  `Demo Mode — cached result, not live API`, available as a safety net
+  for presentations on flaky networks.
 
 ### Highlights
 
 - Real Power BI `executeQueries` integration against a published model
 - Schema-grounded deterministic DAX generator with the validator as a
   fail-closed gate
-- Safe unsupported-question handling (the assistant says "out of scope"
-  rather than fabricating an answer)
+- Safe unsupported-question handling
 - Bounded auto-repair with deterministic suggestion patching
 - Audit log with sensitive-value redaction
-- Premium Streamlit UI with clickable examples, CSV export, and a Power BI
-  report companion
-- Phase 5 quality gate with bounded transient-error retry and full per-row
-  metadata
+- Premium Streamlit UI with clickable examples, CSV export, and a Power
+  BI report companion
+- Phase 5 quality gate with bounded transient-error retry and full
+  per-row metadata
 - 100+ passing tests, Phase 8 global gate green
-- Backend container build verified on Docker Desktop 28.x
-- Optional LLM extension (OpenAI / Anthropic / Azure OpenAI) and optional
-  Azure Key Vault / App Service / Bicep deployment path
 
 See [docs/demo_script.md](docs/demo_script.md),
-[docs/final_delivery_checklist.md](docs/final_delivery_checklist.md),
-[docs/project_showcase_summary.md](docs/project_showcase_summary.md), and
-[docs/test_cases.md](docs/test_cases.md).
+[docs/final_delivery_checklist.md](docs/final_delivery_checklist.md), and
+[docs/project_showcase_summary.md](docs/project_showcase_summary.md).
 <!-- PHASE8_FINAL_DEMO_END -->

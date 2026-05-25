@@ -34,14 +34,14 @@ checklist is the contract for that release.
 - [x] Generator tests including unsupported-question and glossary cases
 - [x] Repair tests including LLM-mocked and deterministic-fallback cases
 - [x] `/health` tests including a mocked token-acquisition path
-- [x] Secret provider tests (Key Vault preference, env fallback)
+- [x] Secret provider tests (vault preference, environment fallback)
 - [x] UI helper tests
 - [x] Phase 5 quality gate executes the live pipeline with bounded retry
 - [x] Phase 8 global gate validates file presence, secret absence, and doc coverage
 
 ## Documentation
 
-- [x] README — product-style, screenshot gallery, local-first quickstart
+- [x] README — assessment-ready structure, screenshot gallery, local quickstart
 - [x] [docs/project_report_two_page.md](project_report_two_page.md) — two-page handoff report
 - [x] [docs/architecture.md](architecture.md)
 - [x] [docs/powerbi_model.md](powerbi_model.md)
@@ -50,16 +50,11 @@ checklist is the contract for that release.
 - [x] [docs/demo_script.md](demo_script.md)
 - [x] [docs/test_cases.md](test_cases.md)
 - [x] [docs/limitations.md](limitations.md)
-- [x] [docs/azure_setup.md](azure_setup.md) (optional)
-- [x] [deployment/azure_iac_plan.md](../deployment/azure_iac_plan.md) (optional)
-- [x] [deployment/deployment_checklist.md](../deployment/deployment_checklist.md) (optional)
 
-## Optional production extensions
+## Optional extensions
 
-- [x] LLM generator and repair (OpenAI / Anthropic / Azure OpenAI) — enabled via env
-- [x] Azure Key Vault secret resolution via `SecretProvider`
+- [x] LLM generator and repair (OpenAI or Anthropic) — enabled via env
 - [x] Backend / UI Dockerfiles with split-requirements build args
-- [x] Bicep IaC skeleton + App Service deployment plan
 
-These extensions are available; they are not required for the agreed
-local-first handoff.
+These extensions are available; they are not required for the assessment
+delivery.

@@ -12,15 +12,15 @@
 | **FastAPI backend** | Orchestrates the pipeline; exposes `/ask`, `/generate-dax`, `/validate-dax`, `/schema`, `/health`, `/demo/*`, `/audit/recent` | `app/main.py`, `app/routers/` |
 | **Schema service** | Loads and validates the model card, exposes the allow-list to the generator and validator | `app/services/schema_service.py`, `schema/model_card.json` |
 | **Prompt builder** | Builds the LLM system + user prompt from model card, business glossary, and few-shot examples | `app/services/prompt_builder.py` |
-| **LLM interface** | Provider-agnostic LLM client (OpenAI, Anthropic, Azure OpenAI). Exposes `generate_dax_via_llm` and `repair_dax_via_llm`. | `app/services/llm_interface.py` |
+| **LLM interface** | Provider-agnostic LLM client (OpenAI or Anthropic). Exposes `generate_dax_via_llm` and `repair_dax_via_llm`. | `app/services/llm_interface.py` |
 | **DAX generator** | Public `generate_dax(question)`. Picks LLM when configured; falls back to a deterministic rule generator; returns explicit `unsupported` for out-of-scope questions. | `app/services/generator.py` |
 | **DAX validator** | Layered structural / reference / safety / compatibility checks against the schema allow-list. Fail-closed. | `app/services/validator.py` |
 | **Repair loop** | LLM-driven repair when configured; deterministic suggestion repair as fallback; capped at `max_repair_attempts`. | `app/services/repair.py` |
-| **Executor** | Acquires Entra ID token (Key Vault or env), calls Power BI `executeQueries`, normalises the response. | `app/services/executor.py`, `app/auth/entra.py` |
+| **Executor** | Acquires a Microsoft Entra ID token, calls Power BI `executeQueries`, normalises the response. | `app/services/executor.py`, `app/auth/entra.py` |
 | **Explainer** | Produces a one-sentence business answer from the result table. | `app/services/explainer.py` |
 | **Audit log** | Per-request JSONL log with sensitive-value redaction. | `app/services/audit.py`, `artifacts/audit/requests.jsonl` |
 | **Demo mode** | Cached responses for live presentations; clearly labelled "Demo Mode — cached result, not live API". | `app/services/demo_mode.py`, `schema/demo_cache.json` |
-| **Secret provider** | `SecretProvider` resolves secrets from Azure Key Vault (when `KEY_VAULT_NAME` / `AZURE_KEY_VAULT_URL` is set) with `.env` fallback. | `app/auth/secrets.py` |
+| **Secret provider** | `SecretProvider` resolves Power BI / Entra secrets from environment variables (loaded from `.env` for local development). | `app/auth/secrets.py` |
 
 ## Request lifecycle
 
@@ -50,7 +50,7 @@
         └──────────────────────────────────────────────┼───────────│ LLM/sub│──┘
                                                        │           └────────┘
                           token ◀── Entra ID SP        ▼  (max_repair_attempts)
-                          secrets ◀── Key Vault   ┌──────────────────┐
+                          secrets ◀── .env        ┌──────────────────┐
                                                   │  Power BI Service│
                                                   │  Semantic Model  │◀── Contoso-style data
                                                   └──────────────────┘
@@ -77,8 +77,8 @@ And `repair_mode`:
 
 ## Why we *deliberately* did not build
 
-- **No AKS / Synapse / Data Factory / Functions.** A single-fact star schema
-  doesn't justify any of them.
+- **No heavyweight data-platform stack.** A single-fact star schema and a
+  single semantic model do not justify it.
 - **No bespoke front-end framework.** Streamlit is the right call when the
   differentiator is the validation layer, not the UI toolkit.
 - **No real-time write path.** The assistant is read-only by construction;

@@ -14,3 +14,5 @@ artifacts/phase7_quality_gate/report.json
 artifacts/phase7_quality_gate/report.md
 artifacts/phase8_global_quality_gate/report.json
 artifacts/phase8_global_quality_gate/report.md
+powerbi/model.pbix
+powerbi/phase0_smoke.pbix

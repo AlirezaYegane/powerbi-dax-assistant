@@ -1,110 +1,119 @@
 # Demo Script — Power BI DAX Assistant
 
-## Demo Goal
+This is the local-first demo flow. The assistant runs on a single
+developer machine, the FastAPI backend talks to the published Power BI
+semantic model via `executeQueries`, and the Streamlit UI presents the
+generated DAX, validation status, real result, and explanation.
 
-This demo shows a production-aware Power BI DAX Assistant.
+## Demo goal
 
-The assistant converts business questions into DAX, validates the generated DAX against the real semantic model, executes safe queries through Power BI ExecuteQueries, returns result tables, explains the answer, and records audit logs.
+Show that a business user can ask a sales question in plain English and
+get a real, governed, validated Power BI answer — without writing DAX and
+without hallucinated results. The Power BI report screenshots beside the
+assistant prove that the assistant and the dashboard agree on the
+numbers.
 
 ## 5-Minute Demo Flow
 
-### 1. Business Problem
+### 1. Frame the problem (30s)
 
-Business users often know what they want to ask, but they do not always know how to write DAX.
+Business users often know the question they need to answer but can't
+write DAX. BI developers become a bottleneck, and self-service tools
+either expose raw data or hallucinate. This assistant gives a natural-
+language interface over a real Power BI semantic model, with validation
+that runs before any query reaches the model.
 
-This assistant lets users ask natural language questions while still respecting the real Power BI semantic model.
+### 2. Architecture in one breath (30s)
 
-### 2. Architecture
+> Streamlit UI → FastAPI backend → schema-grounded DAX generator →
+> validator → Power BI `executeQueries` → result + audit log.
 
-Flow:
+The DAX never escapes the model's allow-list. Validation is fail-closed.
 
-User Question
--> Schema-grounded Generator
--> DAX Validator
--> Power BI ExecuteQueries
--> Result Table
--> Explanation
--> Audit Log
+### 3. Live question (90s)
 
-Main message:
+Type or click:
 
-The assistant does not blindly execute generated DAX. Every query is validated before execution.
+> **Total sales by product category**
 
-### 3. Live Question
+Walk through what appears:
 
-Use this question:
+- The generated `EVALUATE SUMMARIZECOLUMNS(...)` in the DAX panel.
+- The green **Validation · Passed** badge with the structural / reference
+  / safety / compatibility breakdown in the expander.
+- The live result table from Power BI and the auto-chart.
+- The one-line business answer.
+- The Power BI report companion screenshot beside the assistant —
+  numbers match the dashboard.
 
-Total sales overall
+### 4. A safer, more interesting question (60s)
 
-Show:
+> **Which category has the highest margin %?**
 
-- Generated DAX
-- Validation status
-- Result table
-- Explanation
+Show that the assistant prefers the existing `[Gross Margin %]` measure
+instead of recomputing margin by hand, and that the answer matches the
+governed metric.
 
-### 4. Grouped Question
+### 5. Demonstrate the validation gate (60s)
 
-Use this question:
+Briefly mention what is *not* allowed: fake tables, fake columns, fake
+measures, multi-statement queries, unbounded full-table exports, and
+`DEFINE MEASURE` blocks. The validator rejects all of these before any
+network call to Power BI.
 
-Total sales by product category
+If time permits, switch the sidebar **Demo mode** toggle on and re-run
+to show that demo mode is honestly labelled
+`Demo Mode — cached result, not live API`.
 
-Show that the assistant can return a business table, not only one scalar number.
+### 6. Close (30s)
 
-### 5. Demo Mode
+Close on the engineering posture:
 
-Switch to Demo Mode.
-
-Explain:
-
-Demo Mode — cached result, not live API
-
-This protects the demo if Power BI, Azure authentication, tenant settings, or networking fail during a presentation.
-
-### 6. Engineering Quality
-
-Mention:
-
-- Schema grounding
-- DAX validation
-- Power BI ExecuteQueries
-- Auto-repair
-- Audit logging
-- Secret redaction
-- Docker and Azure readiness
-- 92 passing tests at the Phase 8.2 milestone
+- Schema-grounded DAX generation
+- Multi-layer validation gate driven by the DAX Validator service
+- Real Power BI ExecuteQueries execution against a published model
+- Audit log with sensitive-value redaction
+- 100+ passing tests at the current milestone
+- Local-first delivery with an optional LLM provider that can be wired
+  in whenever it becomes useful
 
 ## 10-Minute Demo Flow
 
-For a longer demo, add these sections:
+For a longer demo, add:
 
-### A. Schema Grounding
+### A. Schema grounding (90s)
 
-Show that the assistant uses real model metadata: tables, columns, measures, and relationships.
+Open the **Model schema** card and walk through the tables, measures,
+and relationships. Emphasise that the generator and validator are both
+driven from this allow-list.
 
-### B. DAX Validator
+### B. Auto-repair (60s)
 
-Explain that fake tables, fake columns, fake measures, unsafe patterns, and multi-statement DAX are rejected.
+Show the run details and explain that the repair loop applies
+deterministic suggestion patches, capped at the configured
+`max_repair_attempts`. Mention that an LLM repair path is enabled
+automatically when an LLM provider is configured.
 
-### C. Auto-Repair
+### C. Audit log + CSV exports (60s)
 
-Explain that invalid DAX can be repaired using validator feedback and the schema allow-list.
+Open the **Recent audit events** card to show per-request logging with
+sensitive metadata redacted, and the CSV export button. Show the result
+panel's own CSV download for downstream analysis.
 
-Important point:
+### D. Power BI report companion (60s)
 
-Invalid DAX is never executed directly.
+Switch focus to the report screenshots and confirm visually that the
+assistant's answer matches the dashboard.
 
-### D. Deployment Readiness
+### E. Extensibility (60s)
 
-Mention:
+Mention the optional extension path:
 
-- Docker
-- Azure App Service readiness
-- Key Vault-style configuration
-- Health checks
-- Deployment quality gates
+- Optional LLM provider (OpenAI or Anthropic) for free-form paraphrase
+  support and richer auto-repair. The deterministic generator covers
+  the assessment scope on its own.
 
-## Best Demo Questions
+## Best demo questions
 
 1. Total sales overall
 2. Total sales by product category
@@ -117,16 +126,21 @@ Mention:
 9. Number of distinct customers
 10. Highest sales month in 2023
 
-## Failure-Safe Demo Plan
+## Failure-safe demo plan
 
-If live mode fails:
+If the network or Power BI service is flaky:
 
-1. Say clearly that live mode depends on Power BI Service, Azure auth, and tenant permissions.
-2. Switch to Demo Mode.
-3. Point to the visible warning label.
-4. Show cached outputs.
-5. Open recent audit events.
+1. State plainly that live mode depends on Power BI Service availability.
+2. Toggle **Demo mode** in the sidebar.
+3. Point to the visible `Demo Mode — cached result, not live API` label.
+4. Run the same question — the assistant serves the cached, labelled
+   answer for the audience.
+5. Open **Recent audit events** to show that the demo answer was logged
+   with `mode = "demo"`.
 
-## One-Sentence Summary
+## One-sentence summary
 
-A production-aware natural language to DAX assistant for Power BI, with schema grounding, DAX validation, real ExecuteQueries integration, Azure-ready deployment, audit logging, and demo-safe fallback.
+A local-first natural-language-to-DAX assistant for Power BI, with
+schema-grounded generation, fail-closed validation, real `executeQueries`
+execution, audit logging, and a Power BI report companion. Built as the
+Agile Insights technical assessment.

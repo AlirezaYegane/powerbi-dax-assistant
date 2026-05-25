@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from unittest.mock import patch
+
 from app.services.generator import generate_dax
 
 
@@ -27,6 +29,7 @@ EXPECTED_INTENTS = {
 }
 
 
+@patch.dict("os.environ", {"USE_LLM_GENERATOR": "false"})
 def test_demo_questions_map_to_expected_intents() -> None:
     for question, expected_intent in EXPECTED_INTENTS.items():
         result = generate_dax(question)

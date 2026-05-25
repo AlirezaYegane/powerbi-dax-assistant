@@ -35,6 +35,26 @@ def _first_env(*names: str) -> str | None:
     return None
 
 
+def _resolve_with_key_vault(secret_name: str, *env_names: str) -> str | None:
+    """Try Key Vault first (if configured), then fall back to env vars."""
+    try:
+        from app.auth.secrets import get_default_provider, is_key_vault_configured
+    except ImportError:  # pragma: no cover - defensive
+        return _first_env(*env_names)
+
+    if is_key_vault_configured():
+        provider = get_default_provider()
+        for env_name in env_names:
+            value = provider.get(secret_name, env_var=env_name)
+            if value:
+                return value
+        kv_only = provider.get(secret_name)
+        if kv_only:
+            return kv_only
+
+    return _first_env(*env_names)
+
+
 @dataclass(frozen=True)
 class EntraClientCredentials:
     tenant_id: str
@@ -45,9 +65,22 @@ class EntraClientCredentials:
     def from_env(cls) -> "EntraClientCredentials":
         _load_env()
 
-        tenant_id = _first_env("POWERBI_TENANT_ID", "PBI_TENANT_ID", "AZURE_TENANT_ID", "TENANT_ID")
-        client_id = _first_env("POWERBI_CLIENT_ID", "PBI_CLIENT_ID", "AZURE_CLIENT_ID", "CLIENT_ID")
-        client_secret = _first_env(
+        tenant_id = _resolve_with_key_vault(
+            "powerbi-tenant-id",
+            "POWERBI_TENANT_ID",
+            "PBI_TENANT_ID",
+            "AZURE_TENANT_ID",
+            "TENANT_ID",
+        )
+        client_id = _resolve_with_key_vault(
+            "powerbi-client-id",
+            "POWERBI_CLIENT_ID",
+            "PBI_CLIENT_ID",
+            "AZURE_CLIENT_ID",
+            "CLIENT_ID",
+        )
+        client_secret = _resolve_with_key_vault(
+            "powerbi-client-secret",
             "POWERBI_CLIENT_SECRET",
             "PBI_CLIENT_SECRET",
             "AZURE_CLIENT_SECRET",

@@ -82,6 +82,58 @@ def _validation_passed(response: dict[str, Any]) -> bool:
     return bool(validation.get("passed") is True or validation.get("status") == "passed")
 
 
+# Transient network/Power BI errors that warrant a retry. We deliberately do
+# NOT retry validation failures or auth failures - those are real and should
+# surface immediately.
+_TRANSIENT_ERROR_FRAGMENTS = (
+    "ConnectTimeout",
+    "ReadTimeout",
+    "ConnectionError",
+    "timed out",
+    "Connection aborted",
+    "RemoteDisconnected",
+    "EOF occurred",
+    "BadStatusLine",
+    "TemporaryRedirect",
+    "503",
+    "504",
+)
+
+
+def _is_transient(exc: BaseException) -> bool:
+    text = f"{type(exc).__name__}: {exc}"
+    return any(fragment in text for fragment in _TRANSIENT_ERROR_FRAGMENTS)
+
+
+def _answer_with_retry(
+    question: str,
+    *,
+    max_attempts: int = 2,
+    backoff_seconds: float = 1.5,
+) -> tuple[dict[str, Any] | None, BaseException | None, int]:
+    """Run answer_question with limited retry on transient Power BI errors.
+
+    Returns ``(response, last_error, attempts_used)``. ``response`` is None when
+    every attempt failed transiently or the error was non-transient. The
+    function never sleeps after the final attempt.
+    """
+    attempts_used = 0
+    last_error: BaseException | None = None
+
+    for attempt in range(1, max_attempts + 1):
+        attempts_used = attempt
+        try:
+            response = answer_question(question)
+            return response, None, attempts_used
+        except Exception as exc:  # noqa: BLE001 - we re-raise / report below
+            last_error = exc
+            if attempt >= max_attempts or not _is_transient(exc):
+                break
+            time.sleep(backoff_seconds * attempt)
+
+    return None, last_error, attempts_used
+
+
 def _execution_passed(response: dict[str, Any]) -> bool:
     result = response.get("result") or {}
     rows = result.get("rows") or []
@@ -99,14 +151,16 @@ def run_quality_gate(
     for index, question in enumerate(questions, start=1):
         row_started = time.perf_counter()
 
-        try:
-            response = answer_question(question)
+        response, error, attempts_used = _answer_with_retry(question, max_attempts=2)
+
+        if response is not None:
             validation_ok = _validation_passed(response)
             execution_ok = _execution_passed(response)
             passed = validation_ok and execution_ok
 
             result = response.get("result") or {}
             validation = response.get("validation") or {}
+            generation = response.get("generation") or {}
 
             rows.append(
                 {
@@ -117,6 +171,7 @@ def run_quality_gate(
                     "execution_passed": execution_ok,
                     "repaired": bool(response.get("repaired")),
                     "confidence": response.get("confidence"),
+                    "confidence_reason": response.get("confidence_reason"),
                     "elapsed_ms": response.get("elapsed_ms"),
                     "query_shape": validation.get("query_shape"),
                     "row_count": result.get("raw_row_count", len(result.get("rows") or [])),
@@ -125,10 +180,24 @@ def run_quality_gate(
                     "explanation": response.get("explanation"),
                     "error": None,
                     "wall_elapsed_ms": int((time.perf_counter() - row_started) * 1000),
+                    "intent": generation.get("intent") or response.get("generation_mode", ""),
+                    "generation_mode": response.get("generation_mode", ""),
+                    "supported": response.get("supported", True),
+                    "llm_attempted": generation.get("llm_attempted", False),
+                    "llm_error_type": generation.get("llm_error_type"),
+                    "fallback_reason": generation.get("fallback_reason"),
+                    "repair_mode": response.get("repair_mode", "none"),
+                    "attempts_used": attempts_used,
                 }
             )
-
-        except Exception as exc:  # noqa: BLE001 - quality gate should record failures
+        else:
+            transient = _is_transient(error) if error is not None else False
+            err_text = f"{type(error).__name__}: {error}" if error else "unknown"
+            fb_reason = (
+                f"Live API unavailable after {attempts_used} attempts ({err_text})"
+                if transient
+                else f"Exception: {err_text}"
+            )
             rows.append(
                 {
                     "index": index,
@@ -138,14 +207,24 @@ def run_quality_gate(
                     "execution_passed": False,
                     "repaired": False,
                     "confidence": 0.0,
+                    "confidence_reason": "Pipeline raised an exception; no DAX executed.",
                     "elapsed_ms": None,
                     "query_shape": None,
                     "row_count": 0,
                     "columns": [],
                     "dax": None,
                     "explanation": None,
-                    "error": f"{type(exc).__name__}: {exc}",
+                    "error": err_text,
                     "wall_elapsed_ms": int((time.perf_counter() - row_started) * 1000),
+                    "intent": "",
+                    "generation_mode": "",
+                    "supported": False,
+                    "llm_attempted": False,
+                    "llm_error_type": None,
+                    "fallback_reason": fb_reason,
+                    "repair_mode": "none",
+                    "attempts_used": attempts_used,
+                    "transient_error": transient,
                 }
             )
 
@@ -185,20 +264,27 @@ def write_markdown_report(report: dict[str, Any], path: Path) -> None:
     lines.append(f"- Acceptance threshold: {report['acceptance_threshold']}")
     lines.append(f"- Gate passed: {report['gate_passed']}")
     lines.append("")
-    lines.append("| # | Question | Passed | Repaired | Rows | Confidence | Error |")
-    lines.append("|---:|---|---:|---:|---:|---:|---|")
+    lines.append("| # | Question | Intent | GenMode | Supported | LLM? | Passed | Repaired | RepairMode | Rows | Confidence | FallbackReason | Error |")
+    lines.append("|---:|---|---|---|---:|---:|---:|---:|---|---:|---:|---|---|")
 
     for row in report["rows"]:
         error = row["error"] or ""
         error = error.replace("|", "\\|")
+        fb_reason = (row.get("fallback_reason") or "").replace("|", "\\|")
         lines.append(
             "| "
             f"{row['index']} | "
             f"{row['question']} | "
+            f"{row.get('intent', '')} | "
+            f"{row.get('generation_mode', '')} | "
+            f"{row.get('supported', '')} | "
+            f"{row.get('llm_attempted', '')} | "
             f"{row['passed']} | "
             f"{row['repaired']} | "
+            f"{row.get('repair_mode', 'none')} | "
             f"{row['row_count']} | "
             f"{row['confidence']} | "
+            f"{fb_reason} | "
             f"{error} |"
         )
 

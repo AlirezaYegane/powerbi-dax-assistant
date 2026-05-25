@@ -181,22 +181,112 @@ def validation_passed(validation: dict[str, Any]) -> bool:
     return False
 
 
-def compute_confidence(validation: dict[str, Any], result: dict[str, Any]) -> float:
+def compute_confidence_detail(
+    validation: dict[str, Any],
+    result: dict[str, Any],
+    *,
+    generation_mode: str = "deterministic_fallback",
+    repair_mode: str = "none",
+    supported: bool = True,
+    demo_mode: bool = False,
+) -> dict[str, Any]:
+    """Honest, explainable confidence score.
+
+    Returns a dict with ``score`` and ``reason`` so the UI can show *why* a
+    number is high or low. The score is deliberately not a calibrated
+    probability — it is a transparent heuristic.
+
+    Baselines:
+      - unsupported question or failed validation -> 0.0
+      - LLM-generated and clean -> 0.85
+      - deterministic intent match and clean -> 0.78
+      - other / unknown mode -> 0.55
+
+    Adjustments (additive, applied after baseline):
+      - LLM repair fired         -> -0.05
+      - suggestion repair fired  -> -0.12 (literal token-patching is fragile)
+      - validator warnings       -> -0.05
+      - zero rows in result      -> -0.10
+      - demo mode (cached)       -> -0.20 (this is not a live answer)
+
+    The score is rounded to two decimals and clamped to [0.0, 0.95].
+    """
+    if not supported:
+        return {
+            "score": 0.0,
+            "reason": "Question outside supported scope; no DAX was executed.",
+            "components": {"baseline": 0.0, "adjustments": []},
+        }
     if not validation_passed(validation):
-        return 0.0
+        return {
+            "score": 0.0,
+            "reason": "Generated DAX failed validation; nothing was executed.",
+            "components": {"baseline": 0.0, "adjustments": []},
+        }
+
+    if generation_mode == "llm":
+        baseline = 0.85
+        base_reason = "LLM produced DAX that passed validation"
+    elif generation_mode == "deterministic_fallback":
+        baseline = 0.78
+        base_reason = "Deterministic intent rule matched and passed validation"
+    else:
+        baseline = 0.55
+        base_reason = f"Generation mode {generation_mode!r} matched and passed validation"
+
+    confidence = baseline
+    adjustments: list[dict[str, Any]] = []
+
+    if repair_mode == "llm_repair":
+        confidence -= 0.05
+        adjustments.append({"reason": "LLM repair was required", "delta": -0.05})
+    elif repair_mode == "suggestion_repair":
+        confidence -= 0.12
+        adjustments.append({"reason": "Suggestion-based repair was required", "delta": -0.12})
 
     warnings = validation.get("warnings") or []
-    rows = result.get("rows") or []
-
-    confidence = 0.90
-
     if warnings:
         confidence -= 0.05
+        adjustments.append({"reason": "Validator returned warnings", "delta": -0.05})
 
+    rows = result.get("rows") or []
     if not rows:
         confidence -= 0.10
+        adjustments.append({"reason": "Query returned zero rows", "delta": -0.10})
 
-    return round(max(0.0, min(confidence, 0.95)), 2)
+    if demo_mode:
+        confidence -= 0.20
+        adjustments.append({"reason": "Result served from demo cache, not live API", "delta": -0.20})
+
+    score = round(max(0.0, min(confidence, 0.95)), 2)
+    parts = [base_reason] + [a["reason"] for a in adjustments]
+    reason = "; ".join(parts) + f". Final score: {score:.2f}."
+
+    return {
+        "score": score,
+        "reason": reason,
+        "components": {"baseline": baseline, "adjustments": adjustments},
+    }
+
+
+def compute_confidence(
+    validation: dict[str, Any],
+    result: dict[str, Any],
+    *,
+    generation_mode: str = "deterministic_fallback",
+    repair_mode: str = "none",
+    supported: bool = True,
+    demo_mode: bool = False,
+) -> float:
+    """Back-compat wrapper. Returns only the numeric score."""
+    return compute_confidence_detail(
+        validation,
+        result,
+        generation_mode=generation_mode,
+        repair_mode=repair_mode,
+        supported=supported,
+        demo_mode=demo_mode,
+    )["score"]
 
 
 def answer_question(
@@ -211,6 +301,44 @@ def answer_question(
 
     generation = generate_dax_for_question(question)
     generation_dict = _to_plain_dict(generation)
+
+    generation_mode = generation_dict.get("generation_mode") or "deterministic_fallback"
+    supported = generation_dict.get("supported", True)
+
+    if not supported or generation_mode == "unsupported":
+        elapsed_ms = int((time.perf_counter() - started) * 1000)
+        return {
+            "question": question,
+            "dax": "",
+            "generation": generation_dict,
+            "generation_mode": generation_mode,
+            "supported": False,
+            "validation": {
+                "status": "skipped",
+                "passed": False,
+                "errors": [],
+                "warnings": [],
+                "references": {},
+                "repair_context": {},
+            },
+            "repair_attempts": [],
+            "repair_mode": "none",
+            "result": {
+                "columns": [],
+                "rows": [],
+                "raw_row_count": 0,
+                "elapsed_ms": 0,
+            },
+            "explanation": (
+                "This question is outside the currently supported scope. "
+                "Try one of the example questions, or rephrase using known fields and measures."
+            ),
+            "confidence": 0.0,
+            "confidence_reason": "Question outside supported scope; no DAX was executed.",
+            "elapsed_ms": elapsed_ms,
+            "repaired": False,
+        }
+
     dax = _extract_dax(generation)
 
     validation = validate_generated_dax(dax)
@@ -235,14 +363,23 @@ def answer_question(
         dax = attempt.dax_after
         validation = validate_generated_dax(dax)
 
+    def _final_repair_mode(attempts: list[dict[str, Any]]) -> str:
+        for attempt in reversed(attempts):
+            if attempt.get("applied"):
+                return str(attempt.get("mode") or "suggestion_repair")
+        return "none" if not attempts else "failed"
+
     if not validation_passed(validation):
         elapsed_ms = int((time.perf_counter() - started) * 1000)
         return {
             "question": question,
             "dax": dax,
             "generation": generation_dict,
+            "generation_mode": generation_mode,
+            "supported": True,
             "validation": validation,
             "repair_attempts": repair_attempts,
+            "repair_mode": _final_repair_mode(repair_attempts),
             "result": {
                 "columns": [],
                 "rows": [],
@@ -251,6 +388,7 @@ def answer_question(
             },
             "explanation": "The generated DAX did not pass validation, so it was not executed.",
             "confidence": 0.0,
+            "confidence_reason": "Generated DAX failed validation; nothing was executed.",
             "elapsed_ms": elapsed_ms,
             "repaired": any(attempt.get("applied") for attempt in repair_attempts),
         }
@@ -265,16 +403,29 @@ def answer_question(
     )
 
     elapsed_ms = int((time.perf_counter() - started) * 1000)
+    repair_mode = _final_repair_mode(repair_attempts)
+    confidence_detail = compute_confidence_detail(
+        validation,
+        execution_result,
+        generation_mode=generation_mode,
+        repair_mode=repair_mode,
+        supported=True,
+    )
 
     return {
         "question": question,
         "dax": dax,
         "generation": generation_dict,
+        "generation_mode": generation_mode,
+        "supported": True,
         "validation": validation,
         "repair_attempts": repair_attempts,
+        "repair_mode": repair_mode,
         "result": execution_result,
         "explanation": explanation,
-        "confidence": compute_confidence(validation, execution_result),
+        "confidence": confidence_detail["score"],
+        "confidence_reason": confidence_detail["reason"],
+        "confidence_breakdown": confidence_detail["components"],
         "elapsed_ms": elapsed_ms,
         "repaired": any(attempt.get("applied") for attempt in repair_attempts),
     }

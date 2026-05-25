@@ -1,16 +1,15 @@
-# Phase 5.1 — Power BI Executor
+# Power BI Executor
 
-This phase adds the Power BI ExecuteQueries executor layer.
+The executor layer talks to the Power BI REST API.
 
 ## Purpose
 
-The executor is responsible for:
-
-- acquiring an Entra ID access token;
-- calling the Power BI REST API `executeQueries` endpoint;
-- executing validated DAX queries;
-- parsing result rows;
-- cleaning Power BI column names into UI/API-friendly names.
+- Acquires a Microsoft Entra ID access token via client-credentials.
+- Calls the Power BI `executeQueries` endpoint against the published
+  semantic model.
+- Executes validated DAX queries only.
+- Parses result rows and cleans Power BI column names into
+  UI/API-friendly names.
 
 ## Files
 
@@ -21,18 +20,24 @@ The executor is responsible for:
 
 ## Environment variables
 
-The executor accepts these names:
+The executor accepts any of the following aliases for each required
+value. The `POWERBI_*` form is the canonical name; the other aliases are
+common Entra ID service-principal conventions and are kept for
+compatibility with existing tooling.
 
-- `POWERBI_TENANT_ID` or `AZURE_TENANT_ID` or `TENANT_ID`
-- `POWERBI_CLIENT_ID` or `AZURE_CLIENT_ID` or `CLIENT_ID`
-- `POWERBI_CLIENT_SECRET` or `AZURE_CLIENT_SECRET` or `CLIENT_SECRET`
-- `POWERBI_GROUP_ID` or `POWERBI_WORKSPACE_ID` or `GROUP_ID` or `WORKSPACE_ID`
-- `POWERBI_DATASET_ID` or `DATASET_ID`
+- Tenant: `POWERBI_TENANT_ID`, `PBI_TENANT_ID`, `AZURE_TENANT_ID`, `TENANT_ID`
+- Client ID: `POWERBI_CLIENT_ID`, `PBI_CLIENT_ID`, `AZURE_CLIENT_ID`, `CLIENT_ID`
+- Client secret: `POWERBI_CLIENT_SECRET`, `PBI_CLIENT_SECRET`, `AZURE_CLIENT_SECRET`, `CLIENT_SECRET`
+- Workspace: `POWERBI_GROUP_ID`, `POWERBI_WORKSPACE_ID`, `PBI_GROUP_ID`, `PBI_WORKSPACE_ID`, `GROUP_ID`, `WORKSPACE_ID`
+- Dataset: `POWERBI_DATASET_ID`, `PBI_DATASET_ID`, `DATASET_ID`
 
 ## Smoke test
 
 ```powershell
 python .\scripts\run_phase5_executor_smoke.py
-Safety note
+```
 
-This service only executes DAX. In the full /ask pipeline, DAX must pass validator checks before this executor is called.
+## Safety note
+
+This service only executes DAX. In the full `/ask` pipeline, DAX must
+pass the validator checks before the executor is called.

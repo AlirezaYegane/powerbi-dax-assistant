@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "namePrefix":         { "value": "daxasst" },
+    "backendImage":       { "value": "<your-acr>.azurecr.io/dax-assistant-backend:latest" },
+    "uiImage":            { "value": "<your-acr>.azurecr.io/dax-assistant-ui:latest" },
+    "appServicePlanSku":  { "value": "B1" },
+    "powerBiReportUrl":   { "value": "" }
+  }
+}
